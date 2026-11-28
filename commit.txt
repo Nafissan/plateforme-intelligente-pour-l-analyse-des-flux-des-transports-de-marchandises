@@ -1,0 +1,60 @@
+feat: pipeline de données fret ferroviaire (bronze, silver, gold) sous Docker
+
+Plateforme décisionnelle - flux de transport de marchandises (PFE).
+Source : SDES « Rail : transport de marchandises par année » (data.gouv.fr),
+2 980 lignes, 1980-2025.
+
+Infrastructure
+- Docker Compose : Airflow 2.10.5 (LocalExecutor), PostgreSQL 16,
+  conteneur Python pour les scripts et les tests
+- Image Airflow personnalisée, dépendances figées par le fichier de
+  contraintes officiel d'Airflow (Python 3.11)
+- Initialisation PostgreSQL : bases airflow, rail_data et rail_data_test
+- Configuration par .env (modèle .env.example), .gitignore, .gitattributes
+
+Couche bronze (Parquet)
+- Copie fidèle du CSV, tout en texte, avec empreinte SHA-256, numéro de
+  ligne et date d'ingestion
+- Ingestion idempotente, partition par empreinte, journal d'ingestion
+- Refus d'une source mal structurée (colonnes, séparateur, encodage)
+
+Couche silver (Parquet)
+- Typage et validation (années, mois, mesures, clés, libellés)
+- Découpage du CSV en 6 tables par niveau d'agrégation + 3 dimensions
+- Valeurs manquantes : valeur publiée jamais modifiée, colonnes
+  *_complete et *_qualite ; 13 valeurs déduites, 1 200 estimées
+  (validées par backtest, erreur < 5 %), 40 agrégats confidentiels
+- 10 contrôles d'additivité entre tables
+
+Couche gold (PostgreSQL)
+- Modèle en étoile : table de faits fait_transport (3 020 lignes) et
+  6 dimensions (temps, flux origine/destination, marchandise, matière
+  dangereuse, mode, source)
+- DDL avec clés primaires et étrangères, grain unique et contraintes CHECK
+  qui imposent les règles du pipeline
+- Chargement par COPY en une seule transaction, index créés après le
+  chargement, ANALYZE
+- 9 agrégats d'analyse (vues matérialisées indexées) : période (année,
+  trimestre, mois), origine/destination, échanges internationaux,
+  marchandise, marchandise x flux, matières dangereuses
+- 21 contrôles de cohérence gold/silver ; tout échec annule le chargement
+
+Qualité, journalisation, reproductibilité
+- Indicateurs qualité avant/après chaque étape (source, bronze, silver,
+  gold), dans data/runs/ et dans le schéma meta
+- Journal et manifeste par exécution (empreintes du code, de la source et
+  des sorties, versions des bibliothèques)
+- verify_reproducibility.py : silver identique octet par octet
+- Schéma meta : pipeline_runs, dq_metrics, ingestion_log, source_files
+
+Orchestration
+- DAG Airflow rail_freight_ingest : bronze -> silver -> gold -> finalize,
+  relié par le run_id, rappel en cas d'échec
+
+Tests
+- 76 tests pytest : bronze, transformation, valeurs manquantes,
+  contrôles, indicateurs, reproductibilité, gold (contraintes, agrégats,
+  détection d'incohérence) ; tests d'intégration sur PostgreSQL
+
+Documentation
+- README : démarrage, architecture, couches, contrôles, tests

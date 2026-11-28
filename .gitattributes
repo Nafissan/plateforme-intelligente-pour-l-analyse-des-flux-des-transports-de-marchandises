@@ -1,0 +1,4 @@
+# Force les fins de ligne LF : un script .sh en CRLF (Windows) casse dans le conteneur.
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf

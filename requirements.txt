@@ -1,0 +1,9 @@
+# Dépendances Python ajoutées à l'image Airflow (partagée avec le service "python").
+# Pas de versions fixées ici : le fichier de contraintes Airflow (voir Dockerfile)
+# impose des versions compatibles et identiques sur toutes les machines.
+# Si vous ajoutez un paquet absent des contraintes, fixez sa version (ex. mon-paquet==1.2.3).
+
+pandas
+pyarrow
+psycopg2-binary
+pytest

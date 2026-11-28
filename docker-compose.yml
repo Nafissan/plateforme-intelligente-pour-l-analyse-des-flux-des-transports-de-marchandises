@@ -1,0 +1,140 @@
+# Airflow (LocalExecutor) + PostgreSQL + MinIO + conteneur Python.
+# Démarrage : voir README.md
+
+# Variables communes au code Python du projet (Airflow et service "python")
+x-pipeline-env: &pipeline-env
+  PYTHONPATH: /opt/airflow/src
+  DATA_DIR: /opt/airflow/data
+  LOG_DIR: /opt/airflow/logs/pipeline
+  DATABASE_URL: postgresql+psycopg2://${DATA_DB_USER:-rail}:${DATA_DB_PASSWORD:?Définissez DATA_DB_PASSWORD dans .env}@postgres:5432/${DATA_DB_NAME:-rail_data}
+
+x-build: &build
+  context: .
+  args:
+    AIRFLOW_VERSION: ${AIRFLOW_VERSION:-2.10.5}
+    PYTHON_VERSION: ${PYTHON_VERSION:-3.11}
+
+x-airflow-common: &airflow-common
+  build: *build
+  image: rail-pipeline-airflow:${AIRFLOW_VERSION:-2.10.5}
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment: &airflow-common-env
+    <<: *pipeline-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:?Définissez AIRFLOW_DB_PASSWORD dans .env}@postgres:5432/${AIRFLOW_DB_NAME:-airflow}
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?Définissez AIRFLOW_FERNET_KEY dans .env}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:?Définissez AIRFLOW_SECRET_KEY dans .env}
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+    # Connexion Airflow vers la base de données du projet (id de connexion : rail_db)
+    AIRFLOW_CONN_RAIL_DB: postgresql://${DATA_DB_USER:-rail}:${DATA_DB_PASSWORD}@postgres:5432/${DATA_DB_NAME:-rail_data}
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./logs:/opt/airflow/logs
+    - ./plugins:/opt/airflow/plugins
+    - ./src:/opt/airflow/src
+    - ./data:/opt/airflow/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?Définissez POSTGRES_SUPERUSER_PASSWORD dans .env}
+      POSTGRES_DB: postgres
+      # Variables lues par docker/postgres/init-db.sh
+      AIRFLOW_DB_NAME: ${AIRFLOW_DB_NAME:-airflow}
+      AIRFLOW_DB_USER: ${AIRFLOW_DB_USER:-airflow}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      DATA_DB_NAME: ${DATA_DB_NAME:-rail_data}
+      DATA_DB_USER: ${DATA_DB_USER:-rail}
+      DATA_DB_PASSWORD: ${DATA_DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    ports:
+      # Accessible uniquement depuis votre machine (127.0.0.1)
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *airflow-common
+    command: version
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-admin}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?Définissez AIRFLOW_ADMIN_PASSWORD dans .env}
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # Conteneur Python pour exécuter vos scripts (même image qu'Airflow : mêmes versions).
+  # Non démarré par "docker compose up" (profil "tools") ; à lancer à la demande :
+  #   docker compose run --rm python python src/scripts/ingest.py
+  python:
+    build: *build
+    image: rail-pipeline-airflow:${AIRFLOW_VERSION:-2.10.5}
+    profiles: ["tools"]
+    user: "${AIRFLOW_UID:-50000}:0"
+    working_dir: /opt/airflow
+    environment:
+      <<: *pipeline-env
+      # base dédiée aux tests d'intégration (créée par init-db.sh) ; jamais la base de production
+      TEST_DATABASE_URL: postgresql+psycopg2://${DATA_DB_USER:-rail}:${DATA_DB_PASSWORD}@postgres:5432/${DATA_DB_NAME:-rail_data}_test
+    volumes:
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+      - ./logs:/opt/airflow/logs
+      - ./tests:/opt/airflow/tests
+      - ./pytest.ini:/opt/airflow/pytest.ini:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "--version"]
+    restart: "no"
+
+volumes:
+  postgres-data:
