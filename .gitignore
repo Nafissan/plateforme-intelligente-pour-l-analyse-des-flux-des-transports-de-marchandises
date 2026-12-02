@@ -13,7 +13,7 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Données : le CSV brut (data/raw/) est versionné ; les couches bronze et silver sont générées par le pipeline
+# Données : les CSV bruts (data/raw/) sont versionnés ; les couches bronze et silver sont générées par le pipeline
 data/bronze/*
 !data/bronze/.gitkeep
 data/silver/*
@@ -26,3 +26,8 @@ data/runs/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# dbt : artefacts de compilation et journaux (le pipeline les écrit dans data/runs/<run_id>/dbt/)
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

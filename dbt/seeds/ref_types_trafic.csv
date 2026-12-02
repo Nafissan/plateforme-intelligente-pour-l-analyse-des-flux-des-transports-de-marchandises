@@ -1,0 +1,5 @@
+flux_code,origine,destination,perimetre,sens,est_international
+1,Territoire national,Territoire national,Intérieur,Interne,false
+2,Étranger,Territoire national,Échanges internationaux,Importation,true
+3,Territoire national,Étranger,Échanges internationaux,Exportation,true
+4,Étranger,Étranger,Transit,Transit,true

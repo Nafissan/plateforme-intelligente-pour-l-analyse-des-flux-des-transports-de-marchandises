@@ -68,3 +68,26 @@ def test_refuse_un_fichier_non_utf8(csv_file, raw):
 def test_refuse_un_fichier_absent(isolated_dirs):
     with pytest.raises(FileNotFoundError):
         bronze.ingest_raw_file(isolated_dirs / "absent.csv")
+
+
+# --- plusieurs sources ----------------------------------------------------------------------------
+
+def test_chaque_source_a_sa_partition_et_sa_ligne_de_journal(isolated_dirs):
+    csv = isolated_dirs / "data" / "raw" / "modes.csv"
+    csv.write_text("date_mesure,geocode_region,libelle_region,mode_transport,valeur\n"
+                   "2020-01-01,11,Île-de-France,routier,123.5\n", encoding="utf-8")
+    r = bronze.ingest_raw_file(csv, "tkm_modes")
+    assert "/tkm_modes/source=" in r.bronze_path.replace("\\", "/")
+    assert bronze.read_ingestion_log()["source_id"].tolist() == ["tkm_modes"]
+    assert bronze.latest_partition("tkm_modes") == bronze.partition_path(r.source_sha256, "tkm_modes")
+    assert bronze.read_bronze(source_id="tkm_modes")["valeur"].tolist() == ["123.5"]  # texte intact
+
+
+def test_separateur_propre_a_chaque_source(isolated_dirs, csv_file):
+    with pytest.raises(ValueError):  # fichier annuel (;) lu comme le multimodal (,)
+        bronze.ingest_raw_file(csv_file, "tkm_modes")
+
+
+def test_source_inconnue_refusee(csv_file):
+    with pytest.raises(ValueError, match="Source inconnue"):
+        bronze.ingest_raw_file(csv_file, "inconnue")

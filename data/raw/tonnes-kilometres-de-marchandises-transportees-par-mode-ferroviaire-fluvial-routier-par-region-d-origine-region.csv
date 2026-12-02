@@ -1,0 +1,648 @@
+date_mesure,geocode_region,libelle_region,mode_transport,valeur
+2011-01-01,11,Île-de-France,fluvial,1458322096.0
+2011-01-01,27,Bourgogne-Franche-Comté,fluvial,392687186.0
+2011-01-01,28,Normandie,fluvial,1366448905.0
+2011-01-01,32,Hauts-de-France,fluvial,596890438.0
+2011-01-01,44,Grand Est,fluvial,519949852.0
+2011-01-01,52,Pays de la Loire,fluvial,36041431.0
+2011-01-01,76,Occitanie,fluvial,29114141.0
+2011-01-01,DE,Allemagne,fluvial,199999329.0
+2011-01-01,ZZ,Autre,fluvial,9216332.0
+2012-01-01,11,Île-de-France,fluvial,1432772534.0
+2012-01-01,27,Bourgogne-Franche-Comté,fluvial,46387067.0
+2012-01-01,28,Normandie,fluvial,1533331730.0
+2012-01-01,32,Hauts-de-France,fluvial,523753326.0
+2012-01-01,44,Grand Est,fluvial,475593458.0
+2012-01-01,52,Pays de la Loire,fluvial,43851971.0
+2012-01-01,84,Auvergne-Rhône-Alpes,fluvial,44312937.0
+2012-01-01,93,Provence-Alpes-Côte d'Azur,fluvial,570970880.0
+2012-01-01,DE,Allemagne,fluvial,208438514.0
+2012-01-01,ZZ,Autre,fluvial,7927922.0
+2013-01-01,11,Île-de-France,fluvial,1364718765.0
+2013-01-01,27,Bourgogne-Franche-Comté,fluvial,31351396.0
+2013-01-01,28,Normandie,fluvial,1586003206.0
+2013-01-01,32,Hauts-de-France,fluvial,552850883.0
+2013-01-01,44,Grand Est,fluvial,546836679.0
+2013-01-01,52,Pays de la Loire,fluvial,30366959.0
+2013-01-01,DE,Allemagne,fluvial,254877329.0
+2013-01-01,ZZ,Autre,fluvial,8761386.0
+2014-01-01,11,Île-de-France,fluvial,1377824095.0
+2014-01-01,11,Île-de-France,routier,17521443747.291866
+2014-01-01,24,Centre-Val de Loire,routier,10800321058.69134
+2014-01-01,27,Bourgogne-Franche-Comté,fluvial,26945347.0
+2014-01-01,27,Bourgogne-Franche-Comté,routier,11457000939.222971
+2014-01-01,28,Normandie,fluvial,1345209367.0
+2014-01-01,28,Normandie,routier,14646401727.526478
+2014-01-01,32,Hauts-de-France,fluvial,588309814.0
+2014-01-01,32,Hauts-de-France,routier,25296497347.662735
+2014-01-01,44,Grand Est,fluvial,513015746.0
+2014-01-01,44,Grand Est,routier,26923613957.861115
+2014-01-01,52,Pays de la Loire,routier,15031355752.236494
+2014-01-01,53,Bretagne,routier,11119793245.864422
+2014-01-01,75,Nouvelle-Aquitaine,fluvial,2118183.0
+2014-01-01,75,Nouvelle-Aquitaine,routier,22356077687.6172
+2014-01-01,76,Occitanie,routier,15046410711.649448
+2014-01-01,84,Auvergne-Rhône-Alpes,routier,27383615181.01704
+2014-01-01,93,Provence-Alpes-Côte d'Azur,fluvial,594765497.0
+2014-01-01,93,Provence-Alpes-Côte d'Azur,routier,12142859324.582628
+2014-01-01,94,Corse,routier,179302756.66222
+2014-01-01,99,Non précisé,routier,1055116560.1299999
+2014-01-01,AT,Autriche,routier,927730771.7818899
+2014-01-01,BE,Belgique,routier,8952593957.888092
+2014-01-01,BG,Bulgarie,routier,718351784.28
+2014-01-01,CH,Suisse,routier,491135361.62573993
+2014-01-01,CZ,Tchéquie,routier,1156292392.406
+2014-01-01,DE,Allemagne,fluvial,299179043.0
+2014-01-01,DE,Allemagne,routier,12956135791.560036
+2014-01-01,DK,Danemark,routier,73457963.09200001
+2014-01-01,ES,Espagne,routier,14174007439.40282
+2014-01-01,GB,Grande-Bretagne,routier,1752573079.5313702
+2014-01-01,GR,Grèce,routier,134427084.51999998
+2014-01-01,HU,Hongrie,routier,766455043.9303601
+2014-01-01,IE,Irlande,routier,52132189.765
+2014-01-01,IT,Italie,routier,7315322247.621331
+2014-01-01,LT,Lituanie,routier,284789078.316
+2014-01-01,LU,Luxembourg,routier,874850623.96787
+2014-01-01,NL,Pays-Bas,routier,5719371042.01855
+2014-01-01,PL,Pologne,routier,4877821604.45
+2014-01-01,PT,Portugal,routier,1858807455.5928001
+2014-01-01,RO,Roumanie,routier,851962488.03707
+2014-01-01,SE,Suède,routier,60558587.719000004
+2014-01-01,SI,Slovénie,routier,168347127.428
+2014-01-01,SK,Slovaquie,routier,437692932.89400005
+2014-01-01,ZZ,Autre,fluvial,4252031.0
+2015-01-01,11,Île-de-France,fluvial,1462637911.0
+2015-01-01,11,Île-de-France,routier,16837235753.24811
+2015-01-01,24,Centre-Val de Loire,routier,10292901920.649439
+2015-01-01,27,Bourgogne-Franche-Comté,fluvial,33314285.0
+2015-01-01,27,Bourgogne-Franche-Comté,routier,11066057099.364223
+2015-01-01,28,Normandie,fluvial,1060886784.0
+2015-01-01,28,Normandie,routier,13985469842.163187
+2015-01-01,32,Hauts-de-France,fluvial,494710518.0
+2015-01-01,32,Hauts-de-France,routier,24815709178.17015
+2015-01-01,44,Grand Est,fluvial,552769501.0
+2015-01-01,44,Grand Est,routier,25364058290.571068
+2015-01-01,52,Pays de la Loire,routier,14856045906.78775
+2015-01-01,53,Bretagne,routier,10772366668.096128
+2015-01-01,75,Nouvelle-Aquitaine,routier,20573183224.536293
+2015-01-01,76,Occitanie,routier,15216929036.634012
+2015-01-01,84,Auvergne-Rhône-Alpes,fluvial,40769855.0
+2015-01-01,84,Auvergne-Rhône-Alpes,routier,26359844603.853104
+2015-01-01,93,Provence-Alpes-Côte d'Azur,routier,12007235356.87887
+2015-01-01,94,Corse,routier,169666388.54806
+2015-01-01,99,Non précisé,routier,1381296996.5559998
+2015-01-01,AT,Autriche,routier,573614763.40432
+2015-01-01,BE,Belgique,routier,9784055497.273232
+2015-01-01,CH,Suisse,routier,510804702.0760099
+2015-01-01,CZ,Tchéquie,routier,1172528445.3296
+2015-01-01,DE,Allemagne,fluvial,293376263.0
+2015-01-01,DE,Allemagne,routier,12157804157.154352
+2015-01-01,DK,Danemark,routier,219754926.706
+2015-01-01,ES,Espagne,routier,15303362871.092848
+2015-01-01,GB,Grande-Bretagne,routier,2248570905.6372905
+2015-01-01,GR,Grèce,routier,205725853.078
+2015-01-01,HU,Hongrie,routier,680912222.166
+2015-01-01,IE,Irlande,routier,63888642.73
+2015-01-01,IT,Italie,routier,7365534938.781369
+2015-01-01,LT,Lituanie,routier,153621646.88099998
+2015-01-01,LU,Luxembourg,routier,734876176.0334901
+2015-01-01,NL,Pays-Bas,routier,5382056174.99214
+2015-01-01,PL,Pologne,routier,4137338120.8070006
+2015-01-01,PT,Portugal,routier,1857582729.7769802
+2015-01-01,RO,Roumanie,routier,1029451569.6190001
+2015-01-01,SI,Slovénie,routier,217646387.47900003
+2015-01-01,SK,Slovaquie,routier,599127557.507
+2015-01-01,ZZ,Autre,fluvial,2964008.0
+2016-01-01,11,Île-de-France,ferroviaire,1515022064.0
+2016-01-01,11,Île-de-France,fluvial,1379838180.0
+2016-01-01,11,Île-de-France,routier,17587090456.35089
+2016-01-01,24,Centre-Val de Loire,ferroviaire,577395829.0
+2016-01-01,24,Centre-Val de Loire,routier,10710101870.72217
+2016-01-01,27,Bourgogne-Franche-Comté,ferroviaire,467052277.0
+2016-01-01,27,Bourgogne-Franche-Comté,fluvial,66333177.0
+2016-01-01,27,Bourgogne-Franche-Comté,routier,11926062519.726728
+2016-01-01,28,Normandie,ferroviaire,942381971.0
+2016-01-01,28,Normandie,fluvial,934219845.0
+2016-01-01,28,Normandie,routier,14019349953.45915
+2016-01-01,32,Hauts-de-France,ferroviaire,2908306074.0
+2016-01-01,32,Hauts-de-France,fluvial,489031278.0
+2016-01-01,32,Hauts-de-France,routier,25636545286.68245
+2016-01-01,44,Grand Est,ferroviaire,3786424541.0
+2016-01-01,44,Grand Est,fluvial,625838429.0
+2016-01-01,44,Grand Est,routier,25411721884.208908
+2016-01-01,52,Pays de la Loire,ferroviaire,220492485.0
+2016-01-01,52,Pays de la Loire,routier,15174641658.8522
+2016-01-01,53,Bretagne,ferroviaire,802584.0
+2016-01-01,53,Bretagne,routier,10932112674.93034
+2016-01-01,75,Nouvelle-Aquitaine,ferroviaire,1480039712.0
+2016-01-01,75,Nouvelle-Aquitaine,routier,21750056957.796764
+2016-01-01,76,Occitanie,ferroviaire,1130595726.0
+2016-01-01,76,Occitanie,routier,16181538792.198242
+2016-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2234977670.0
+2016-01-01,84,Auvergne-Rhône-Alpes,fluvial,74609629.0
+2016-01-01,84,Auvergne-Rhône-Alpes,routier,26032127280.199356
+2016-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,2190523146.0
+2016-01-01,93,Provence-Alpes-Côte d'Azur,routier,12483697849.44385
+2016-01-01,94,Corse,routier,194126381.85758
+2016-01-01,99,Non précisé,ferroviaire,135254010.0
+2016-01-01,99,Non précisé,routier,1216676232.024
+2016-01-01,AT,Autriche,routier,691611658.46281
+2016-01-01,BE,Belgique,ferroviaire,855811972.0
+2016-01-01,BE,Belgique,routier,10466486574.52594
+2016-01-01,CH,Suisse,routier,534347669.58415
+2016-01-01,CZ,Tchéquie,routier,798215190.4541899
+2016-01-01,DE,Allemagne,ferroviaire,642831978.0
+2016-01-01,DE,Allemagne,fluvial,250106707.0
+2016-01-01,DE,Allemagne,routier,12404369483.318628
+2016-01-01,DK,Danemark,routier,245289252.456
+2016-01-01,ES,Espagne,ferroviaire,48467910.0
+2016-01-01,ES,Espagne,routier,15930000160.3873
+2016-01-01,GB,Grande-Bretagne,routier,2145887573.2099705
+2016-01-01,GR,Grèce,routier,245790309.55
+2016-01-01,HU,Hongrie,routier,708196297.32
+2016-01-01,IE,Irlande,routier,40961945.54
+2016-01-01,IT,Italie,ferroviaire,502007331.0
+2016-01-01,IT,Italie,routier,7122576662.904329
+2016-01-01,LT,Lituanie,routier,116280626.3
+2016-01-01,LU,Luxembourg,ferroviaire,4676329.0
+2016-01-01,LU,Luxembourg,routier,660514038.36374
+2016-01-01,LV,Lettonie,routier,136646843.123
+2016-01-01,NL,Pays-Bas,routier,4898927741.920691
+2016-01-01,PL,Pologne,routier,5142819507.22
+2016-01-01,PT,Portugal,routier,2328929380.1087
+2016-01-01,RO,Roumanie,routier,729567576.665
+2016-01-01,SI,Slovénie,routier,195469591.88500002
+2016-01-01,SK,Slovaquie,routier,736101821.0730001
+2016-01-01,ZZ,Autre,ferroviaire,263216299.0
+2016-01-01,ZZ,Autre,fluvial,19665794.0
+2017-01-01,11,Île-de-France,ferroviaire,1392706387.0
+2017-01-01,11,Île-de-France,fluvial,1378360017.0
+2017-01-01,11,Île-de-France,routier,17923174596.599506
+2017-01-01,24,Centre-Val de Loire,ferroviaire,175791713.0
+2017-01-01,24,Centre-Val de Loire,routier,11829214693.071747
+2017-01-01,27,Bourgogne-Franche-Comté,ferroviaire,831038248.0
+2017-01-01,27,Bourgogne-Franche-Comté,fluvial,238910044.0
+2017-01-01,27,Bourgogne-Franche-Comté,routier,12920213501.220572
+2017-01-01,28,Normandie,ferroviaire,970882984.0
+2017-01-01,28,Normandie,fluvial,1016092710.0
+2017-01-01,28,Normandie,routier,15290432576.764835
+2017-01-01,32,Hauts-de-France,ferroviaire,2959036864.0
+2017-01-01,32,Hauts-de-France,fluvial,622656368.0
+2017-01-01,32,Hauts-de-France,routier,28594795802.869453
+2017-01-01,44,Grand Est,ferroviaire,3927768081.0
+2017-01-01,44,Grand Est,fluvial,735870568.0
+2017-01-01,44,Grand Est,routier,26187776322.252144
+2017-01-01,52,Pays de la Loire,ferroviaire,236796401.0
+2017-01-01,52,Pays de la Loire,routier,15805252955.232008
+2017-01-01,53,Bretagne,ferroviaire,28309049.0
+2017-01-01,53,Bretagne,routier,11863970551.913748
+2017-01-01,75,Nouvelle-Aquitaine,ferroviaire,1203843529.0
+2017-01-01,75,Nouvelle-Aquitaine,routier,23856016897.88938
+2017-01-01,76,Occitanie,ferroviaire,1059869402.0
+2017-01-01,76,Occitanie,routier,16404134690.688707
+2017-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2457021337.0
+2017-01-01,84,Auvergne-Rhône-Alpes,fluvial,281559312.0
+2017-01-01,84,Auvergne-Rhône-Alpes,routier,28901585877.93166
+2017-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,3229733243.0
+2017-01-01,93,Provence-Alpes-Côte d'Azur,routier,13213641133.106981
+2017-01-01,94,Corse,routier,137438035.72066
+2017-01-01,99,Non précisé,ferroviaire,245303402.0
+2017-01-01,99,Non précisé,routier,744507452.288
+2017-01-01,AT,Autriche,routier,740144916.7276801
+2017-01-01,BE,Belgique,ferroviaire,949369650.0
+2017-01-01,BE,Belgique,fluvial,493686484.0
+2017-01-01,BE,Belgique,routier,10197476918.33622
+2017-01-01,CH,Suisse,routier,508202490.84582996
+2017-01-01,CZ,Tchéquie,routier,673635187.8916
+2017-01-01,DE,Allemagne,ferroviaire,663652033.0
+2017-01-01,DE,Allemagne,fluvial,256986395.0
+2017-01-01,DE,Allemagne,routier,13842388565.284082
+2017-01-01,DK,Danemark,routier,335121668.182
+2017-01-01,ES,Espagne,ferroviaire,0.0
+2017-01-01,ES,Espagne,routier,17367609007.72859
+2017-01-01,GB,Grande-Bretagne,routier,2154372137.39457
+2017-01-01,GR,Grèce,routier,479363608.03400004
+2017-01-01,HU,Hongrie,routier,768146074.9130001
+2017-01-01,IE,Irlande,routier,104768944.626
+2017-01-01,IT,Italie,ferroviaire,348403015.0
+2017-01-01,IT,Italie,routier,8424506285.327492
+2017-01-01,LT,Lituanie,routier,155786726.32000002
+2017-01-01,LU,Luxembourg,ferroviaire,0.0
+2017-01-01,LU,Luxembourg,routier,751362246.80229
+2017-01-01,LV,Lettonie,routier,194220369.46499997
+2017-01-01,NL,Pays-Bas,routier,5473726626.80212
+2017-01-01,PL,Pologne,routier,5989328622.356001
+2017-01-01,PT,Portugal,routier,2043188371.7640398
+2017-01-01,RO,Roumanie,routier,889739594.1269999
+2017-01-01,SE,Suède,routier,118878007.443
+2017-01-01,SI,Slovénie,routier,233913829.45400003
+2017-01-01,SK,Slovaquie,routier,682788132.686
+2017-01-01,ZZ,Autre,ferroviaire,0.0
+2017-01-01,ZZ,Autre,fluvial,11812707.0
+2018-01-01,11,Île-de-France,ferroviaire,1541933052.0
+2018-01-01,11,Île-de-France,fluvial,1619821032.0
+2018-01-01,11,Île-de-France,routier,18939349621.18881
+2018-01-01,24,Centre-Val de Loire,ferroviaire,28679757.0
+2018-01-01,24,Centre-Val de Loire,routier,11447982144.72691
+2018-01-01,27,Bourgogne-Franche-Comté,ferroviaire,650784303.0
+2018-01-01,27,Bourgogne-Franche-Comté,fluvial,30759712.0
+2018-01-01,27,Bourgogne-Franche-Comté,routier,12817150985.09127
+2018-01-01,28,Normandie,ferroviaire,921904983.0
+2018-01-01,28,Normandie,fluvial,1032476361.0
+2018-01-01,28,Normandie,routier,15097933205.162645
+2018-01-01,32,Hauts-de-France,ferroviaire,2160809849.0
+2018-01-01,32,Hauts-de-France,fluvial,618628934.0
+2018-01-01,32,Hauts-de-France,routier,28781365826.41751
+2018-01-01,44,Grand Est,ferroviaire,4004576082.0
+2018-01-01,44,Grand Est,fluvial,617828570.0
+2018-01-01,44,Grand Est,routier,25924708249.262398
+2018-01-01,52,Pays de la Loire,ferroviaire,259197677.0
+2018-01-01,52,Pays de la Loire,routier,16143701007.524258
+2018-01-01,53,Bretagne,ferroviaire,0.0
+2018-01-01,53,Bretagne,routier,11641702263.66509
+2018-01-01,75,Nouvelle-Aquitaine,ferroviaire,761619069.0
+2018-01-01,75,Nouvelle-Aquitaine,routier,23535371488.623383
+2018-01-01,76,Occitanie,ferroviaire,1036663432.0
+2018-01-01,76,Occitanie,routier,15958438156.855486
+2018-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2172030237.0
+2018-01-01,84,Auvergne-Rhône-Alpes,fluvial,35522560.0
+2018-01-01,84,Auvergne-Rhône-Alpes,routier,29209807502.134716
+2018-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,3408020070.0
+2018-01-01,93,Provence-Alpes-Côte d'Azur,fluvial,519716150.0
+2018-01-01,93,Provence-Alpes-Côte d'Azur,routier,13292703136.6808
+2018-01-01,94,Corse,routier,195027284.49421
+2018-01-01,99,Non précisé,ferroviaire,13708307.0
+2018-01-01,99,Non précisé,routier,1607785135.449
+2018-01-01,AT,Autriche,routier,682853695.3148301
+2018-01-01,BE,Belgique,ferroviaire,866589382.0
+2018-01-01,BE,Belgique,fluvial,448920576.0
+2018-01-01,BE,Belgique,routier,9643288688.70697
+2018-01-01,CH,Suisse,routier,535830571.80991
+2018-01-01,CZ,Tchéquie,routier,561696596.9015
+2018-01-01,DE,Allemagne,ferroviaire,621054653.0
+2018-01-01,DE,Allemagne,routier,13793790490.006842
+2018-01-01,DK,Danemark,routier,401751256.76400006
+2018-01-01,ES,Espagne,ferroviaire,0.0
+2018-01-01,ES,Espagne,routier,17642812476.54714
+2018-01-01,GB,Grande-Bretagne,routier,1892769433.5971103
+2018-01-01,GR,Grèce,routier,515869833.291
+2018-01-01,HR,Croatie,routier,32721523.136
+2018-01-01,HU,Hongrie,routier,605323886.183
+2018-01-01,IT,Italie,ferroviaire,412166577.0
+2018-01-01,IT,Italie,routier,8430953515.37775
+2018-01-01,LT,Lituanie,routier,154759389.307
+2018-01-01,LU,Luxembourg,ferroviaire,0.0
+2018-01-01,LU,Luxembourg,routier,596813121.7488799
+2018-01-01,NL,Pays-Bas,routier,5780190381.630399
+2018-01-01,PL,Pologne,routier,5037675076.454999
+2018-01-01,PT,Portugal,routier,2177456250.91081
+2018-01-01,RO,Roumanie,routier,892295761.591
+2018-01-01,SI,Slovénie,routier,321066669.239
+2018-01-01,SK,Slovaquie,routier,659519227.186
+2018-01-01,ZZ,Autre,ferroviaire,0.0
+2019-01-01,11,Île-de-France,ferroviaire,1423036257.0
+2019-01-01,11,Île-de-France,fluvial,1768087192.0
+2019-01-01,11,Île-de-France,routier,19319970983.506977
+2019-01-01,24,Centre-Val de Loire,ferroviaire,392161998.0
+2019-01-01,24,Centre-Val de Loire,routier,13024159490.040169
+2019-01-01,27,Bourgogne-Franche-Comté,ferroviaire,675133321.0
+2019-01-01,27,Bourgogne-Franche-Comté,routier,13815870737.941797
+2019-01-01,28,Normandie,ferroviaire,496688393.0
+2019-01-01,28,Normandie,fluvial,1030543108.0
+2019-01-01,28,Normandie,routier,15840033997.324501
+2019-01-01,32,Hauts-de-France,ferroviaire,3485318184.0
+2019-01-01,32,Hauts-de-France,fluvial,724149588.0
+2019-01-01,32,Hauts-de-France,routier,28532231196.32441
+2019-01-01,44,Grand Est,ferroviaire,3729603858.0
+2019-01-01,44,Grand Est,fluvial,794669748.0
+2019-01-01,44,Grand Est,routier,25828629898.28023
+2019-01-01,52,Pays de la Loire,ferroviaire,83307388.0
+2019-01-01,52,Pays de la Loire,routier,15924378107.16651
+2019-01-01,53,Bretagne,ferroviaire,0.0
+2019-01-01,53,Bretagne,routier,13587375244.68619
+2019-01-01,75,Nouvelle-Aquitaine,ferroviaire,1257039852.0
+2019-01-01,75,Nouvelle-Aquitaine,routier,24024167610.07725
+2019-01-01,76,Occitanie,ferroviaire,1080173686.0
+2019-01-01,76,Occitanie,routier,17271870208.420834
+2019-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2320030010.0
+2019-01-01,84,Auvergne-Rhône-Alpes,fluvial,32024570.0
+2019-01-01,84,Auvergne-Rhône-Alpes,routier,29438465448.469368
+2019-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,2916242012.0
+2019-01-01,93,Provence-Alpes-Côte d'Azur,fluvial,610624374.0
+2019-01-01,93,Provence-Alpes-Côte d'Azur,routier,13773804993.790977
+2019-01-01,94,Corse,routier,210601461.75424
+2019-01-01,99,Non précisé,ferroviaire,1281344934.0
+2019-01-01,99,Non précisé,routier,1651173599.8260002
+2019-01-01,AT,Autriche,routier,710923263.69973
+2019-01-01,BE,Belgique,ferroviaire,609059166.0
+2019-01-01,BE,Belgique,routier,9430275569.60225
+2019-01-01,CH,Suisse,routier,611802858.84732
+2019-01-01,CY,Chypre,routier,756900.0
+2019-01-01,CZ,Tchéquie,routier,744997751.5544801
+2019-01-01,DE,Allemagne,ferroviaire,703405686.0
+2019-01-01,DE,Allemagne,fluvial,277440344.0
+2019-01-01,DE,Allemagne,routier,13837571245.290451
+2019-01-01,DK,Danemark,routier,111977344.424
+2019-01-01,ES,Espagne,ferroviaire,0.0
+2019-01-01,ES,Espagne,routier,19839137533.797512
+2019-01-01,GB,Grande-Bretagne,routier,2182683664.1442604
+2019-01-01,HU,Hongrie,routier,667895620.10842
+2019-01-01,IE,Irlande,routier,23783262.923
+2019-01-01,IT,Italie,ferroviaire,60696602.0
+2019-01-01,IT,Italie,routier,8831060898.52812
+2019-01-01,LT,Lituanie,routier,277858004.09599996
+2019-01-01,LU,Luxembourg,ferroviaire,7086995.0
+2019-01-01,LU,Luxembourg,routier,629128361.3330299
+2019-01-01,NL,Pays-Bas,routier,6133037009.3607
+2019-01-01,PL,Pologne,routier,6926610690.943611
+2019-01-01,PT,Portugal,routier,2014567632.855
+2019-01-01,RO,Roumanie,routier,1237583713.442
+2019-01-01,SE,Suède,routier,78785827.469
+2019-01-01,SI,Slovénie,routier,408214617.901
+2019-01-01,SK,Slovaquie,routier,554325190.4520199
+2019-01-01,ZZ,Autre,ferroviaire,318950217.0
+2020-01-01,11,Île-de-France,ferroviaire,1252424234.0
+2020-01-01,11,Île-de-France,fluvial,1776069771.0
+2020-01-01,11,Île-de-France,routier,17716691772.625217
+2020-01-01,24,Centre-Val de Loire,ferroviaire,682606974.0
+2020-01-01,24,Centre-Val de Loire,routier,11524520591.56351
+2020-01-01,27,Bourgogne-Franche-Comté,ferroviaire,1108434332.0
+2020-01-01,27,Bourgogne-Franche-Comté,fluvial,25498667.0
+2020-01-01,27,Bourgogne-Franche-Comté,routier,13560874741.165428
+2020-01-01,28,Normandie,ferroviaire,514956902.0
+2020-01-01,28,Normandie,fluvial,861855546.0
+2020-01-01,28,Normandie,routier,14480091416.521421
+2020-01-01,32,Hauts-de-France,ferroviaire,3793103740.0
+2020-01-01,32,Hauts-de-France,fluvial,684484555.0
+2020-01-01,32,Hauts-de-France,routier,27736343376.0459
+2020-01-01,44,Grand Est,ferroviaire,3496846001.0
+2020-01-01,44,Grand Est,fluvial,593660496.0
+2020-01-01,44,Grand Est,routier,26059647751.851803
+2020-01-01,52,Pays de la Loire,ferroviaire,33432422.0
+2020-01-01,52,Pays de la Loire,routier,15509364258.32229
+2020-01-01,53,Bretagne,ferroviaire,148588232.0
+2020-01-01,53,Bretagne,routier,12555770794.16975
+2020-01-01,75,Nouvelle-Aquitaine,ferroviaire,1168689644.0
+2020-01-01,75,Nouvelle-Aquitaine,routier,23158048113.10109
+2020-01-01,76,Occitanie,ferroviaire,1105454751.0
+2020-01-01,76,Occitanie,routier,16874422393.867922
+2020-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2131633229.0
+2020-01-01,84,Auvergne-Rhône-Alpes,routier,28826794747.41037
+2020-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,2703565475.0
+2020-01-01,93,Provence-Alpes-Côte d'Azur,routier,13076913475.78101
+2020-01-01,94,Corse,routier,367001939.11029
+2020-01-01,99,Non précisé,ferroviaire,0.0
+2020-01-01,99,Non précisé,routier,2204431356.36
+2020-01-01,AT,Autriche,routier,684128176.7519
+2020-01-01,BE,Belgique,ferroviaire,1165853770.0
+2020-01-01,BE,Belgique,routier,9421773246.951921
+2020-01-01,CH,Suisse,routier,656565434.9505501
+2020-01-01,CY,Chypre,routier,495000.0
+2020-01-01,CZ,Tchéquie,routier,1291659171.4259999
+2020-01-01,DE,Allemagne,ferroviaire,625011696.0
+2020-01-01,DE,Allemagne,fluvial,210227954.0
+2020-01-01,DE,Allemagne,routier,13194840915.482347
+2020-01-01,DK,Danemark,routier,208954790.11400002
+2020-01-01,ES,Espagne,ferroviaire,573017.0
+2020-01-01,ES,Espagne,routier,19972957363.552143
+2020-01-01,GB,Grande-Bretagne,routier,1676993001.62688
+2020-01-01,HU,Hongrie,routier,442596807.713
+2020-01-01,IE,Irlande,routier,23189658.134
+2020-01-01,IT,Italie,ferroviaire,205687112.0
+2020-01-01,IT,Italie,routier,8335317876.188601
+2020-01-01,LU,Luxembourg,ferroviaire,8009423.0
+2020-01-01,LU,Luxembourg,routier,621066804.5171701
+2020-01-01,MK,Macédoine du nord,routier,25008663.884
+2020-01-01,NL,Pays-Bas,routier,6128351447.376841
+2020-01-01,PL,Pologne,routier,6889031335.593571
+2020-01-01,PT,Portugal,routier,1071783897.6419998
+2020-01-01,RO,Roumanie,routier,701117729.654
+2020-01-01,SE,Suède,routier,86622005.051
+2020-01-01,SI,Slovénie,routier,367233029.63600004
+2020-01-01,SK,Slovaquie,routier,337262651.064
+2020-01-01,ZZ,Autre,ferroviaire,224242431.0
+2021-01-01,11,Île-de-France,ferroviaire,996898029.0
+2021-01-01,11,Île-de-France,fluvial,2077574522.0
+2021-01-01,11,Île-de-France,routier,18615710130.707314
+2021-01-01,24,Centre-Val de Loire,ferroviaire,716389144.0
+2021-01-01,24,Centre-Val de Loire,routier,12335149573.180204
+2021-01-01,27,Bourgogne-Franche-Comté,ferroviaire,908816282.0
+2021-01-01,27,Bourgogne-Franche-Comté,routier,13941376176.855473
+2021-01-01,28,Normandie,ferroviaire,662696739.0
+2021-01-01,28,Normandie,routier,14639244402.94897
+2021-01-01,32,Hauts-de-France,ferroviaire,4887864068.0
+2021-01-01,32,Hauts-de-France,fluvial,688159763.0
+2021-01-01,32,Hauts-de-France,routier,30658804690.174778
+2021-01-01,44,Grand Est,ferroviaire,4581454295.0
+2021-01-01,44,Grand Est,fluvial,397291870.0
+2021-01-01,44,Grand Est,routier,26735569919.81369
+2021-01-01,52,Pays de la Loire,ferroviaire,253728355.0
+2021-01-01,52,Pays de la Loire,routier,16097688113.968166
+2021-01-01,53,Bretagne,ferroviaire,2714934.0
+2021-01-01,53,Bretagne,routier,12195023609.72652
+2021-01-01,75,Nouvelle-Aquitaine,ferroviaire,1724947314.0
+2021-01-01,75,Nouvelle-Aquitaine,routier,24700800583.069977
+2021-01-01,76,Occitanie,ferroviaire,731094191.0
+2021-01-01,76,Occitanie,routier,16658383614.172564
+2021-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2550227177.0
+2021-01-01,84,Auvergne-Rhône-Alpes,fluvial,33592054.0
+2021-01-01,84,Auvergne-Rhône-Alpes,routier,30406373543.924145
+2021-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,3826037318.0
+2021-01-01,93,Provence-Alpes-Côte d'Azur,routier,13946298824.174978
+2021-01-01,94,Corse,routier,222629929.17867
+2021-01-01,99,Non précisé,ferroviaire,39618668.0
+2021-01-01,99,Non précisé,routier,2191048016.967
+2021-01-01,AT,Autriche,routier,817969211.4883599
+2021-01-01,BE,Belgique,ferroviaire,530698630.0
+2021-01-01,BE,Belgique,fluvial,369923892.0
+2021-01-01,BE,Belgique,routier,10147102253.995102
+2021-01-01,CH,Suisse,routier,364337958.59590995
+2021-01-01,CY,Chypre,routier,630800.0
+2021-01-01,CZ,Tchéquie,routier,1621250433.507
+2021-01-01,DE,Allemagne,ferroviaire,681665901.0
+2021-01-01,DE,Allemagne,routier,14027661610.54988
+2021-01-01,DK,Danemark,routier,128347575.828
+2021-01-01,ES,Espagne,ferroviaire,928919.0
+2021-01-01,ES,Espagne,routier,21309992494.43127
+2021-01-01,GB,Grande-Bretagne,routier,971057388.9420099
+2021-01-01,HR,Croatie,routier,55054990.422000006
+2021-01-01,HU,Hongrie,routier,730716588.01
+2021-01-01,IT,Italie,ferroviaire,173538839.0
+2021-01-01,IT,Italie,routier,10038333010.375542
+2021-01-01,LU,Luxembourg,ferroviaire,45038481.0
+2021-01-01,LU,Luxembourg,routier,702631523.1710601
+2021-01-01,NL,Pays-Bas,routier,6498024503.8553705
+2021-01-01,PL,Pologne,routier,7676312223.912
+2021-01-01,PT,Portugal,routier,1666687448.7883
+2021-01-01,RO,Roumanie,routier,940983714.0899999
+2021-01-01,SI,Slovénie,routier,297389508.99799997
+2021-01-01,SK,Slovaquie,routier,480342383.972
+2021-01-01,ZZ,Autre,ferroviaire,188459670.0
+2022-01-01,11,Île-de-France,ferroviaire,985592291.0
+2022-01-01,11,Île-de-France,fluvial,1763119270.0
+2022-01-01,11,Île-de-France,routier,18773299192.046486
+2022-01-01,24,Centre-Val de Loire,ferroviaire,759070973.0
+2022-01-01,24,Centre-Val de Loire,routier,12916193433.620533
+2022-01-01,27,Bourgogne-Franche-Comté,ferroviaire,1008831423.0
+2022-01-01,27,Bourgogne-Franche-Comté,fluvial,258040498.0
+2022-01-01,27,Bourgogne-Franche-Comté,routier,13770385185.280762
+2022-01-01,28,Normandie,ferroviaire,612254633.0
+2022-01-01,28,Normandie,routier,15224557017.355782
+2022-01-01,32,Hauts-de-France,ferroviaire,3084770629.0
+2022-01-01,32,Hauts-de-France,fluvial,623617583.0
+2022-01-01,32,Hauts-de-France,routier,29049575372.99699
+2022-01-01,44,Grand Est,ferroviaire,4141726063.0
+2022-01-01,44,Grand Est,fluvial,355882408.0
+2022-01-01,44,Grand Est,routier,27616263121.90956
+2022-01-01,52,Pays de la Loire,ferroviaire,357796986.0
+2022-01-01,52,Pays de la Loire,routier,15981592477.888939
+2022-01-01,53,Bretagne,ferroviaire,0.0
+2022-01-01,53,Bretagne,routier,11893292959.990593
+2022-01-01,75,Nouvelle-Aquitaine,ferroviaire,1981859490.0
+2022-01-01,75,Nouvelle-Aquitaine,fluvial,14180.0
+2022-01-01,75,Nouvelle-Aquitaine,routier,23464653108.66201
+2022-01-01,76,Occitanie,ferroviaire,781437698.0
+2022-01-01,76,Occitanie,routier,17492917498.55609
+2022-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2472305671.0
+2022-01-01,84,Auvergne-Rhône-Alpes,fluvial,225732052.0
+2022-01-01,84,Auvergne-Rhône-Alpes,routier,29216165252.681465
+2022-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,2806584088.0
+2022-01-01,93,Provence-Alpes-Côte d'Azur,routier,13489417335.778921
+2022-01-01,94,Corse,routier,185253989.57338
+2022-01-01,99,Non précisé,ferroviaire,4420147.0
+2022-01-01,99,Non précisé,routier,1223596955.887
+2022-01-01,AT,Autriche,routier,1032331191.80617
+2022-01-01,BE,Belgique,ferroviaire,1030739441.0
+2022-01-01,BE,Belgique,fluvial,395417036.0
+2022-01-01,BE,Belgique,routier,9850574726.901682
+2022-01-01,CH,Suisse,routier,598758208.92094
+2022-01-01,CZ,Tchéquie,routier,1810175789.5699997
+2022-01-01,DE,Allemagne,ferroviaire,1175137800.0
+2022-01-01,DE,Allemagne,routier,13746663938.399857
+2022-01-01,DK,Danemark,routier,160360368.677
+2022-01-01,ES,Espagne,ferroviaire,1604994.0
+2022-01-01,ES,Espagne,routier,21488897918.473717
+2022-01-01,GB,Grande-Bretagne,routier,862637790.40458
+2022-01-01,HU,Hongrie,routier,578456474.893
+2022-01-01,IE,Irlande,routier,20632499.98235
+2022-01-01,IT,Italie,ferroviaire,179909479.0
+2022-01-01,IT,Italie,routier,9687732372.30126
+2022-01-01,LU,Luxembourg,ferroviaire,48252136.0
+2022-01-01,LU,Luxembourg,routier,535900158.42142
+2022-01-01,NL,Pays-Bas,routier,6283215537.68597
+2022-01-01,PL,Pologne,routier,6660677679.681
+2022-01-01,PT,Portugal,routier,2230149656.4409103
+2022-01-01,RO,Roumanie,routier,1150656117.5950003
+2022-01-01,SI,Slovénie,routier,493252073.46000004
+2022-01-01,SK,Slovaquie,routier,605925381.59
+2022-01-01,ZZ,Autre,ferroviaire,267753213.0
+2023-01-01,11,Île-de-France,ferroviaire,815376781.0
+2023-01-01,11,Île-de-France,fluvial,1642067724.0
+2023-01-01,11,Île-de-France,routier,17979557666.2441
+2023-01-01,24,Centre-Val de Loire,ferroviaire,652865681.0
+2023-01-01,24,Centre-Val de Loire,routier,11243618072.469551
+2023-01-01,27,Bourgogne-Franche-Comté,ferroviaire,836250020.0
+2023-01-01,27,Bourgogne-Franche-Comté,routier,12858081416.539711
+2023-01-01,28,Normandie,ferroviaire,632706007.0
+2023-01-01,28,Normandie,routier,15189285353.364199
+2023-01-01,32,Hauts-de-France,ferroviaire,2884695287.0
+2023-01-01,32,Hauts-de-France,fluvial,580186535.0
+2023-01-01,32,Hauts-de-France,routier,27340685905.37011
+2023-01-01,44,Grand Est,ferroviaire,3536380162.0
+2023-01-01,44,Grand Est,fluvial,365652751.0
+2023-01-01,44,Grand Est,routier,26507831079.980453
+2023-01-01,52,Pays de la Loire,ferroviaire,205527315.0
+2023-01-01,52,Pays de la Loire,routier,15852507811.12807
+2023-01-01,53,Bretagne,ferroviaire,113279069.0
+2023-01-01,53,Bretagne,routier,12000741230.86591
+2023-01-01,75,Nouvelle-Aquitaine,ferroviaire,1456220247.0
+2023-01-01,75,Nouvelle-Aquitaine,routier,23413713928.595936
+2023-01-01,76,Occitanie,ferroviaire,661538512.0
+2023-01-01,76,Occitanie,routier,16393334070.878859
+2023-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,1989625011.0
+2023-01-01,84,Auvergne-Rhône-Alpes,routier,28295389295.153824
+2023-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,2400360840.0
+2023-01-01,93,Provence-Alpes-Côte d'Azur,routier,12849700811.748028
+2023-01-01,94,Corse,routier,165583305.87690002
+2023-01-01,99,Non précisé,ferroviaire,28530665.0
+2023-01-01,99,Non précisé,routier,5027631355.80915
+2023-01-01,AT,Autriche,routier,945362707.60198
+2023-01-01,BE,Belgique,ferroviaire,882811435.0
+2023-01-01,BE,Belgique,fluvial,334097498.0
+2023-01-01,BE,Belgique,routier,9503419220.40156
+2023-01-01,CH,Suisse,routier,480909588.97833997
+2023-01-01,CY,Chypre,routier,835800.0
+2023-01-01,CZ,Tchéquie,routier,1940593047.6235
+2023-01-01,DE,Allemagne,ferroviaire,904928785.0
+2023-01-01,DE,Allemagne,routier,13180172235.79149
+2023-01-01,DK,Danemark,routier,174240335.3932
+2023-01-01,ES,Espagne,ferroviaire,0.0
+2023-01-01,ES,Espagne,routier,20699814508.665997
+2023-01-01,GB,Grande-Bretagne,routier,828193595.36889
+2023-01-01,HU,Hongrie,routier,529928883.8939
+2023-01-01,IE,Irlande,routier,30473201.951220002
+2023-01-01,IT,Italie,ferroviaire,86782124.0
+2023-01-01,IT,Italie,routier,8688939274.62585
+2023-01-01,LT,Lituanie,routier,441388071.84099996
+2023-01-01,LU,Luxembourg,ferroviaire,0.0
+2023-01-01,LU,Luxembourg,routier,691102251.23213
+2023-01-01,NL,Pays-Bas,routier,6014026923.29322
+2023-01-01,PL,Pologne,routier,7346437511.09158
+2023-01-01,PT,Portugal,routier,1463037746.87365
+2023-01-01,RO,Roumanie,routier,926842296.7287
+2023-01-01,SI,Slovénie,routier,241972701.2382
+2023-01-01,SK,Slovaquie,routier,524395375.73300004
+2023-01-01,ZZ,Autre,ferroviaire,273016703.0
+2024-01-01,11,Île-de-France,ferroviaire,955361351.0
+2024-01-01,11,Île-de-France,fluvial,654376754.0
+2024-01-01,11,Île-de-France,routier,17424024138.86655
+2024-01-01,24,Centre-Val de Loire,ferroviaire,811803787.0
+2024-01-01,24,Centre-Val de Loire,routier,11404030571.999569
+2024-01-01,27,Bourgogne-Franche-Comté,ferroviaire,1070446838.0
+2024-01-01,27,Bourgogne-Franche-Comté,routier,13176966333.793533
+2024-01-01,28,Normandie,ferroviaire,685465563.0
+2024-01-01,28,Normandie,routier,14509733318.109945
+2024-01-01,32,Hauts-de-France,ferroviaire,3102179389.0
+2024-01-01,32,Hauts-de-France,fluvial,431178522.0
+2024-01-01,32,Hauts-de-France,routier,28686134425.768066
+2024-01-01,44,Grand Est,ferroviaire,3480302944.0
+2024-01-01,44,Grand Est,fluvial,233985892.0
+2024-01-01,44,Grand Est,routier,28006553321.12156
+2024-01-01,52,Pays de la Loire,ferroviaire,234154977.0
+2024-01-01,52,Pays de la Loire,routier,15420056605.354437
+2024-01-01,53,Bretagne,ferroviaire,0.0
+2024-01-01,53,Bretagne,routier,11697899934.032398
+2024-01-01,75,Nouvelle-Aquitaine,ferroviaire,1340163446.0
+2024-01-01,75,Nouvelle-Aquitaine,routier,23198248243.12071
+2024-01-01,76,Occitanie,ferroviaire,630168991.0
+2024-01-01,76,Occitanie,routier,17597382129.761124
+2024-01-01,84,Auvergne-Rhône-Alpes,ferroviaire,2181835647.0
+2024-01-01,84,Auvergne-Rhône-Alpes,fluvial,21917027.0
+2024-01-01,84,Auvergne-Rhône-Alpes,routier,28954012367.666264
+2024-01-01,93,Provence-Alpes-Côte d'Azur,ferroviaire,2326336112.0
+2024-01-01,93,Provence-Alpes-Côte d'Azur,routier,12765281885.57969
+2024-01-01,94,Corse,routier,166767583.48664
+2024-01-01,99,Non précisé,ferroviaire,8752404.0
+2024-01-01,99,Non précisé,routier,5537932405.37748
+2024-01-01,AT,Autriche,routier,467612155.26391
+2024-01-01,BE,Belgique,ferroviaire,905831239.0
+2024-01-01,BE,Belgique,fluvial,389578133.0
+2024-01-01,BE,Belgique,routier,9763359292.09596
+2024-01-01,CH,Suisse,routier,612497442.35806
+2024-01-01,CZ,Tchéquie,routier,1318658099.90062
+2024-01-01,DE,Allemagne,ferroviaire,837055709.0
+2024-01-01,DE,Allemagne,routier,14165496434.318008
+2024-01-01,ES,Espagne,ferroviaire,0.0
+2024-01-01,ES,Espagne,routier,20470997791.830715
+2024-01-01,GB,Grande-Bretagne,routier,483434721.94856
+2024-01-01,HU,Hongrie,routier,159688641.0879
+2024-01-01,IT,Italie,ferroviaire,0.0
+2024-01-01,IT,Italie,routier,9518261111.17044
+2024-01-01,LU,Luxembourg,ferroviaire,0.0
+2024-01-01,LU,Luxembourg,routier,169091438.77617
+2024-01-01,NL,Pays-Bas,routier,6512266826.477229
+2024-01-01,PL,Pologne,routier,5308086782.831889
+2024-01-01,PT,Portugal,routier,465855522.575
+2024-01-01,RO,Roumanie,routier,475206195.3727
+2024-01-01,SK,Slovaquie,routier,246871914.74760002
+2024-01-01,ZZ,Autre,ferroviaire,293619721.0

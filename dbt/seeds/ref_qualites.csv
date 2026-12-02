@@ -1,0 +1,10 @@
+qualite,a_une_valeur,description
+observee,true,Valeur publiée par la source
+recuperee,true,"Secrète dans un fichier, publiée dans l'autre (origine / destination)"
+deduite,true,Déduite exactement d'autres valeurs publiées
+estimee,true,"Estimée (méthode testée sur données connues, erreur ≤ 5 %)"
+agregat_confidentiel,true,Somme exacte des cellules secrètes d'un groupe
+non_disponible,false,Non disponible chez le producteur (nd)
+confidentielle,false,Secret statistique : valeur jamais reconstituée
+non_publiee,false,Cellule vide dans la source
+sans_objet,false,La mesure n'a pas de sens pour cette ligne

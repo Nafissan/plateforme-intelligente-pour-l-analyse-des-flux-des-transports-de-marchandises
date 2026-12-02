@@ -1,0 +1,45 @@
+zone_code,zone_libelle,type_zone,pays_code,est_france
+11,Île-de-France,region,FR,true
+24,Centre-Val de Loire,region,FR,true
+27,Bourgogne-Franche-Comté,region,FR,true
+28,Normandie,region,FR,true
+32,Hauts-de-France,region,FR,true
+44,Grand Est,region,FR,true
+52,Pays de la Loire,region,FR,true
+53,Bretagne,region,FR,true
+75,Nouvelle-Aquitaine,region,FR,true
+76,Occitanie,region,FR,true
+84,Auvergne-Rhône-Alpes,region,FR,true
+93,Provence-Alpes-Côte d'Azur,region,FR,true
+94,Corse,region,FR,true
+FR99,"France, région non précisée",france_non_precise,FR,true
+AT,Autriche,pays,AT,false
+BE,Belgique,pays,BE,false
+BG,Bulgarie,pays,BG,false
+CH,Suisse,pays,CH,false
+CY,Chypre,pays,CY,false
+CZ,Tchéquie,pays,CZ,false
+DE,Allemagne,pays,DE,false
+DK,Danemark,pays,DK,false
+ES,Espagne,pays,ES,false
+GB,Grande-Bretagne,pays,GB,false
+GR,Grèce,pays,GR,false
+HR,Croatie,pays,HR,false
+HU,Hongrie,pays,HU,false
+IE,Irlande,pays,IE,false
+IT,Italie,pays,IT,false
+LT,Lituanie,pays,LT,false
+LU,Luxembourg,pays,LU,false
+LV,Lettonie,pays,LV,false
+MK,Macédoine du Nord,pays,MK,false
+NL,Pays-Bas,pays,NL,false
+PL,Pologne,pays,PL,false
+PT,Portugal,pays,PT,false
+RO,Roumanie,pays,RO,false
+SE,Suède,pays,SE,false
+SI,Slovénie,pays,SI,false
+SK,Slovaquie,pays,SK,false
+XX,Autres pays étrangers (regroupés par le SDES),autres_pays,,false
+NP,Non précisé (fichier multimodal),non_precise,,
+ZZ,Autre (fichier multimodal),autre,,
+CONF,Zones confidentielles (agrégat calculé),confidentiel,,

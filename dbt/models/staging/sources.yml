@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: staging
+    description: Tables silver chargées telles quelles par le pipeline Python (src/rail_pipeline/staging.py).
+    schema: staging
+    tables:
+      - name: total_annuel
+      - name: annuel_par_type
+      - name: mensuel_par_type
+      - name: annuel_par_marchandise
+      - name: annuel_type_marchandise
+      - name: annuel_matieres_dangereuses
+      - name: region_total
+      - name: region_type
+      - name: region_groupe_nst
+      - name: region_nst
+      - name: flux_od
+      - name: region_flux
+      - name: region_flux_nst
+      - name: technique
+      - name: conditionnement
+      - name: mode_region
+      - name: dim_type_trafic
+      - name: dim_marchandise_nst
+      - name: dim_rid
+      - name: sources
+        description: Une ligne par source utilisée (empreinte du fichier, première ingestion).

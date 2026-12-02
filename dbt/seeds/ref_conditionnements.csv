@@ -1,0 +1,6 @@
+conditionnement_code,conditionnement_libelle,technique_groupe
+0,Conventionnel (sans unité intermodale),CONV
+1,Conteneurs et caisses mobiles,COMBINE
+2,Semi-remorques,COMBINE
+3,Véhicules routiers (route roulante),COMBINE
+4,Unité de transport intermodal inconnue,COMBINE

@@ -1,11 +1,11 @@
 """Emplacements des données et lecture/écriture Parquet (stockage local, dossier data/).
 
 Architecture en couches (médaillon) :
-    data/raw/      CSV source déposés tels quels (versionnés dans Git)
-    data/bronze/   copie brute en Parquet, tout en texte, + métadonnées d'ingestion
-    data/silver/   données typées, nettoyées, valeurs manquantes traitées, une table par grain
-    data/runs/     une exécution par dossier : manifeste (reproductibilité) et indicateurs qualité
-    gold           dans PostgreSQL (schéma gold), voir gold.py
+    data/raw/                CSV sources déposés tels quels (versionnés dans Git)
+    data/bronze/<source>/    copie brute en Parquet de chaque source, tout en texte, + métadonnées
+    data/silver/             données typées, nettoyées, valeurs manquantes traitées, une table par grain
+    data/runs/               une exécution par dossier : manifeste, indicateurs qualité, volumes
+    PostgreSQL               schéma staging (silver chargé), puis dwh et marts construits par dbt
 Le dossier de base se règle avec DATA_DIR, celui des journaux avec LOG_DIR.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DATASET = "rail_freight"
+DEFAULT_SOURCE = "rail_annuel"
 
 
 def data_dir() -> Path:
@@ -26,12 +26,16 @@ def raw_dir() -> Path:
     return data_dir() / "raw"
 
 
-def bronze_dir() -> Path:
-    return data_dir() / "bronze" / DATASET
+def bronze_root() -> Path:
+    return data_dir() / "bronze"
+
+
+def bronze_dir(source_id: str = DEFAULT_SOURCE) -> Path:
+    return bronze_root() / source_id
 
 
 def silver_dir() -> Path:
-    return data_dir() / "silver" / DATASET
+    return data_dir() / "silver"
 
 
 def runs_dir() -> Path:

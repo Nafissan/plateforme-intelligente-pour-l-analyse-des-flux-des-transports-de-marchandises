@@ -21,7 +21,7 @@ def by_label(checks, label, measure):
 
 def test_donnees_coherentes_tous_les_controles_ok(raw):
     facts, mv = silver(raw)
-    report = build_report(facts, mv.to_dict(), "sha")
+    report = build_report(facts, mv.to_dict(), {"rail_annuel": "sha"})
     assert all(c["statut"] == "ok" for c in report["controles_additivite"])
     # régression : avec 2 types au lieu de 4, le contrôle des types ne comparait plus rien
     assert all(c["groupes_compares"] > 0 for c in report["controles_additivite"])
@@ -31,7 +31,7 @@ def test_ecart_au_dela_de_la_tolerance_arrete_le_pipeline(raw):
     raw = set_cells(raw, "99999", ["TKM"], ANNEE="2014", NST_2_CODE="", MOIS="", RID_CODE="", TYPE_CODE="")  # total faux
     facts, mv = silver(raw)
     with pytest.raises(QualityError, match="somme des types = total annuel"):
-        build_report(facts, mv.to_dict(), "sha")
+        build_report(facts, mv.to_dict(), {"rail_annuel": "sha"})
 
 
 def test_ecart_dans_la_tolerance_accepte(raw):
@@ -39,7 +39,7 @@ def test_ecart_dans_la_tolerance_accepte(raw):
     current = int(raw.loc[(raw[list(total_mask)] == list(total_mask.values())).all(axis=1), "TKM"].iloc[0])
     raw = set_cells(raw, str(int(current * (1 + TOLERANCE / 2))), ["TKM"], **total_mask)  # arrondi de source
     facts, mv = silver(raw)
-    check = by_label(build_report(facts, mv.to_dict(), "sha")["controles_additivite"], "somme des types", "tkm")
+    check = by_label(build_report(facts, mv.to_dict(), {"rail_annuel": "sha"})["controles_additivite"], "somme des types", "tkm")
     assert check["statut"] == "ok" and 0 < check["ecart_relatif_max"] <= TOLERANCE
 
 

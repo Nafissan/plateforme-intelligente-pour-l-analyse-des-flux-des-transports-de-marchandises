@@ -1,0 +1,335 @@
+version: 2
+
+# Tests de l'entrepôt. Familles :
+#   - clés : unique / not_null / relationships (intégrité référentielle, en plus des contraintes PostgreSQL)
+#   - volume : row_count_matches (autant de lignes que dans le staging), years_contiguous
+#   - règles des valeurs : expression_is_true (valeur publiée intacte, absence justifiée, pas de négatif)
+#   - cohérence entre faits : sum_matches (mêmes égalités que le silver, recalculées après modélisation)
+
+models:
+  # --- dimensions ------------------------------------------------------------------------------------
+  - name: dim_temps
+    description: "Calendrier : une ligne par année et par mois présents dans les faits"
+    columns:
+      - name: temps_id
+        tests: [unique, not_null]
+    tests:
+      - expression_is_true:
+          expression: "temps_id = annee * 100 + coalesce(mois, 0) and (granularite = 'annee') = (mois is null)"
+      - years_contiguous:
+          where: "granularite = 'annee'"
+
+  - name: dim_flux
+    description: "Types de trafic ferroviaire (origine / destination) ; TOUS pour les niveaux non détaillés. Le sens (origine, destination) de chaque type vient du référentiel ref_types_trafic."
+    columns:
+      - name: flux_code
+        tests: [unique, not_null]
+      - name: origine
+        description: NULL si un nouveau type de trafic apparaît sans être décrit dans le référentiel.
+        tests: [not_null]
+
+  - name: dim_marchandise
+    description: "Divisions de marchandises NST 2007 et leur groupe ; CONF = cellules confidentielles agrégées ; TOUS"
+    columns:
+      - name: nst_code
+        tests: [unique, not_null]
+    tests:
+      - expression_is_true:
+          name: chaque_division_a_un_groupe
+          expression: "groupe_code is not null"
+          where: "nst_code not in ('TOUS', 'CONF')"
+
+  - name: dim_groupe_marchandise
+    description: "Quatre groupes de marchandises des fichiers régionaux ; CONF ; TOUS"
+    columns:
+      - name: groupe_code
+        tests: [unique, not_null]
+
+  - name: dim_matiere_dangereuse
+    description: "Classes de matières dangereuses (RID) ; TOUS"
+    columns:
+      - name: rid_code
+        tests: [unique, not_null]
+
+  - name: dim_zone
+    description: "Zones géographiques harmonisées entre sources : régions, pays, non précisé, CONF"
+    columns:
+      - name: zone_code
+        tests: [unique, not_null]
+      - name: type_zone
+        tests:
+          - accepted_values:
+              values: [region, france_non_precise, pays, autres_pays, non_precise, autre, confidentiel]
+
+  - name: dim_type_flux_region
+    description: "Types de flux d'une région : interne, entrants, sortants"
+    columns:
+      - name: type_flux_code
+        tests: [unique, not_null]
+  - name: dim_technique
+    description: "Techniques d'acheminement : combiné, conventionnel (scindé en trains entiers / wagons isolés en 2019)"
+    columns:
+      - name: technique_code
+        tests: [unique, not_null]
+  - name: dim_conditionnement
+    description: "Conditionnement de la marchandise (unités de transport intermodal), depuis 2020"
+    columns:
+      - name: conditionnement_code
+        tests: [unique, not_null]
+  - name: dim_mode
+    description: "Modes de transport"
+    columns:
+      - name: mode_code
+        tests: [unique, not_null]
+  - name: dim_qualite
+    description: "Origine d'une valeur : publiée, complétée, ou raison de son absence"
+    columns:
+      - name: qualite
+        tests: [unique, not_null]
+  - name: dim_source
+    description: "Fichiers sources dont proviennent les faits (traçabilité)"
+    columns:
+      - name: source_id
+        tests: [unique, not_null]
+
+  # --- faits -----------------------------------------------------------------------------------------
+  - name: fait_transport
+    description: "Trafic ferroviaire national (fichier annuel), tous niveaux d'agrégation. Toujours filtrer sur niveau_agregation : additionner deux niveaux compte le même trafic plusieurs fois."
+    columns:
+      - name: fait_id
+        tests: [unique, not_null]
+      - name: temps_id
+        tests: [{relationships: {to: ref('dim_temps'), field: temps_id}}]
+      - name: flux_code
+        tests: [{relationships: {to: ref('dim_flux'), field: flux_code}}]
+      - name: nst_code
+        tests: [{relationships: {to: ref('dim_marchandise'), field: nst_code}}]
+      - name: rid_code
+        tests: [{relationships: {to: ref('dim_matiere_dangereuse'), field: rid_code}}]
+      - name: trainskm_qualite
+        tests: [{relationships: {to: ref('dim_qualite'), field: qualite}}]
+    tests:
+      - unique_combination:
+          columns: [temps_id, flux_code, nst_code, rid_code, mode_code]
+      - expression_is_true:
+          name: fait_transport_publie_intact
+          expression: >
+            (tonnes_publie is null or tonnes = tonnes_publie) and (tkm_publie is null or tkm = tkm_publie)
+            and (trainskm_publie is null or trainskm = trainskm_publie)
+      - expression_is_true:
+          name: fait_transport_absence_justifiee
+          expression: >
+            (tonnes is null) = (tonnes_qualite in ('non_disponible','confidentielle','non_publiee','sans_objet'))
+            and (tkm is null) = (tkm_qualite in ('non_disponible','confidentielle','non_publiee','sans_objet'))
+            and (trainskm is null) = (trainskm_qualite in ('non_disponible','confidentielle','non_publiee','sans_objet'))
+      - expression_is_true:
+          name: fait_transport_niveau_coherent
+          expression: >
+            case niveau_agregation
+              when 'total_annuel' then temps_id % 100 = 0 and flux_code = 'TOUS' and nst_code = 'TOUS' and rid_code = 'TOUS'
+              when 'annuel_par_type' then temps_id % 100 = 0 and flux_code <> 'TOUS' and nst_code = 'TOUS' and rid_code = 'TOUS'
+              when 'mensuel_par_type' then temps_id % 100 <> 0 and flux_code <> 'TOUS' and nst_code = 'TOUS' and rid_code = 'TOUS'
+              when 'annuel_par_marchandise' then temps_id % 100 = 0 and flux_code = 'TOUS' and nst_code <> 'TOUS' and rid_code = 'TOUS'
+              when 'annuel_type_marchandise' then temps_id % 100 = 0 and flux_code <> 'TOUS' and nst_code <> 'TOUS' and rid_code = 'TOUS'
+              when 'annuel_matieres_dangereuses' then temps_id % 100 = 0 and flux_code = 'TOUS' and nst_code = 'TOUS' and rid_code <> 'TOUS'
+            end
+      - row_count_matches:
+          name: volume_fait_transport_total_annuel
+          compare_model: source('staging', 'total_annuel')
+          where: "niveau_agregation = 'total_annuel'"
+      - row_count_matches:
+          name: volume_fait_transport_annuel_par_type
+          compare_model: source('staging', 'annuel_par_type')
+          where: "niveau_agregation = 'annuel_par_type'"
+      - row_count_matches:
+          name: volume_fait_transport_mensuel_par_type
+          compare_model: source('staging', 'mensuel_par_type')
+          where: "niveau_agregation = 'mensuel_par_type'"
+      - row_count_matches:
+          name: volume_fait_transport_annuel_par_marchandise
+          compare_model: source('staging', 'annuel_par_marchandise')
+          where: "niveau_agregation = 'annuel_par_marchandise'"
+      - row_count_matches:
+          name: volume_fait_transport_annuel_type_marchandise
+          compare_model: source('staging', 'annuel_type_marchandise')
+          where: "niveau_agregation = 'annuel_type_marchandise'"
+      - row_count_matches:
+          name: volume_fait_transport_annuel_matieres_dangereuses
+          compare_model: source('staging', 'annuel_matieres_dangereuses')
+          where: "niveau_agregation = 'annuel_matieres_dangereuses'"
+      - years_contiguous:
+          column_name: "temps_id / 100"
+          group_by: [niveau_agregation]
+      - sum_matches:
+          name: types_egal_total_annuel_tkm
+          measure: tkm
+          quality_column: tkm_qualite
+          group_by: [temps_id]
+          where: "niveau_agregation = 'annuel_par_type'"
+          compare_model: ref('fait_transport')
+          compare_measure: tkm
+          compare_where: "niveau_agregation = 'total_annuel'"
+
+  - name: fait_region
+    description: "Trafic ferroviaire par zone d'origine (chargement) ou de destination (déchargement), 2016-2025. Filtrer sur sens et niveau_agregation."
+    columns:
+      - name: fait_id
+        tests: [unique, not_null]
+      - name: zone_code
+        tests: [{relationships: {to: ref('dim_zone'), field: zone_code}}]
+      - name: sens
+        tests: [{accepted_values: {values: [origine, destination]}}]
+    tests:
+      - unique_combination:
+          columns: [temps_id, sens, zone_code, flux_code, groupe_code, nst_code]
+      - expression_is_true:
+          name: fait_region_publie_intact
+          expression: "(tonnes_publie is null or tonnes = tonnes_publie) and (tkm_publie is null or tkm = tkm_publie)"
+      - expression_is_true:
+          name: fait_region_absence_justifiee
+          expression: >
+            (tonnes is null) = (tonnes_qualite in ('non_disponible','confidentielle','non_publiee','sans_objet'))
+            and (tkm is null) = (tkm_qualite in ('non_disponible','confidentielle','non_publiee','sans_objet'))
+      - row_count_matches:
+          name: volume_fait_region_total
+          compare_model: source('staging', 'region_total')
+          where: "niveau_agregation = 'total'"
+      - row_count_matches:
+          name: volume_fait_region_type
+          compare_model: source('staging', 'region_type')
+          where: "niveau_agregation = 'type'"
+      - row_count_matches:
+          name: volume_fait_region_groupe
+          compare_model: source('staging', 'region_groupe_nst')
+          where: "niveau_agregation = 'groupe'"
+      - row_count_matches:
+          name: volume_fait_region_nst
+          compare_model: source('staging', 'region_nst')
+          where: "niveau_agregation = 'nst'"
+      - years_contiguous:
+          column_name: "temps_id / 100"
+          group_by: [niveau_agregation, sens]
+      - sum_matches:
+          name: regions_egal_total_national_tonnes
+          measure: tonnes
+          quality_column: tonnes_qualite
+          group_by: [temps_id]
+          where: "niveau_agregation = 'total' and sens = 'origine'"
+          compare_model: ref('fait_transport')
+          compare_measure: tonnes
+          compare_where: "niveau_agregation = 'total_annuel'"
+      - sum_matches:
+          name: marchandises_egal_total_zone_tonnes
+          measure: tonnes
+          quality_column: tonnes_qualite
+          group_by: [temps_id, sens, zone_code]
+          where: "niveau_agregation = 'nst'"
+          compare_model: ref('fait_region')
+          compare_measure: tonnes
+          compare_where: "niveau_agregation = 'total'"
+
+  - name: fait_flux_od
+    description: "Matrice origine-destination du trafic ferroviaire par type de trafic, 2016-2025 (fusion des fichiers par origine et par destination). Ligne CONF -> CONF : flux confidentiels agrégés."
+    columns:
+      - name: fait_id
+        tests: [unique, not_null]
+      - name: zone_orig_code
+        tests: [{relationships: {to: ref('dim_zone'), field: zone_code}}]
+      - name: zone_dest_code
+        tests: [{relationships: {to: ref('dim_zone'), field: zone_code}}]
+    tests:
+      - unique_combination:
+          columns: [temps_id, zone_orig_code, zone_dest_code, flux_code]
+      - row_count_matches:
+          name: volume_fait_flux_od
+          compare_model: source('staging', 'flux_od')
+      - years_contiguous:
+          column_name: "temps_id / 100"
+      - sum_matches:
+          name: matrice_egal_total_type_tkm
+          measure: tkm
+          quality_column: tkm_qualite
+          group_by: [temps_id, flux_code]
+          compare_model: ref('fait_transport')
+          compare_measure: tkm
+          compare_where: "niveau_agregation = 'annuel_par_type'"
+
+  - name: fait_region_flux
+    description: "Trafic ferroviaire de chaque région française par type de flux (interne, entrant, sortant), 2016-2025. Filtrer sur niveau_agregation."
+    columns:
+      - name: fait_id
+        tests: [unique, not_null]
+    tests:
+      - unique_combination:
+          columns: [temps_id, zone_code, type_flux_code, nst_code]
+      - row_count_matches:
+          name: volume_fait_region_flux_total
+          compare_model: source('staging', 'region_flux')
+          where: "niveau_agregation = 'total'"
+      - row_count_matches:
+          name: volume_fait_region_flux_nst
+          compare_model: source('staging', 'region_flux_nst')
+          where: "niveau_agregation = 'nst'"
+      - sum_matches:
+          name: departs_egal_chargements_region_tonnes
+          measure: tonnes
+          quality_column: tonnes_qualite
+          group_by: [temps_id, zone_code]
+          where: "niveau_agregation = 'total' and type_flux_code in ('11', '13', '30')"
+          compare_model: ref('fait_region')
+          compare_measure: tonnes
+          compare_where: "niveau_agregation = 'total' and sens = 'origine'"
+
+  - name: fait_technique
+    description: "Trafic ferroviaire par technique : tonnes, t-km et unités de transport intermodal (UTI) chargées / vides, en nombre et en EVP. UTI sans objet pour le conventionnel."
+    tests:
+      - unique_combination:
+          columns: [temps_id, technique_code]
+      - row_count_matches:
+          name: volume_fait_technique
+          compare_model: source('staging', 'technique')
+      - years_contiguous:
+          column_name: "temps_id / 100"
+      - expression_is_true:
+          name: uti_sans_objet_pour_conventionnel
+          expression: "(technique_groupe = 'CONV') = (uti_ch_qualite = 'sans_objet')"
+      - sum_matches:
+          name: techniques_egal_total_national_tkm
+          measure: tkm
+          quality_column: tkm_qualite
+          group_by: [temps_id]
+          compare_model: ref('fait_transport')
+          compare_measure: tkm
+          compare_where: "niveau_agregation = 'total_annuel'"
+
+  - name: fait_conditionnement
+    description: "Trafic ferroviaire par conditionnement : tonnes, t-km et unités de transport intermodal (UTI) chargées / vides, en nombre et en EVP. UTI sans objet pour le conventionnel."
+    tests:
+      - unique_combination:
+          columns: [temps_id, conditionnement_code]
+      - row_count_matches:
+          name: volume_fait_conditionnement
+          compare_model: source('staging', 'conditionnement')
+      - sum_matches:
+          name: conditionnements_combines_egal_combine_tonnes
+          measure: tonnes
+          quality_column: tonnes_qualite
+          group_by: [temps_id]
+          where: "technique_groupe = 'COMBINE'"
+          compare_model: ref('fait_technique')
+          compare_measure: tonnes
+          compare_where: "technique_code = 'COMBINE'"
+
+  - name: fait_mode_region
+    description: "Tonnes-kilomètres par mode (ferroviaire, fluvial, routier) et par région d'origine, 2011-2024. Source distincte des fichiers SDES : ne pas additionner son ferroviaire aux autres faits. Une ligne absente n'est pas un zéro."
+    tests:
+      - unique_combination:
+          columns: [temps_id, zone_code, mode_code]
+      - row_count_matches:
+          name: volume_fait_mode_region
+          compare_model: source('staging', 'mode_region')
+      - years_contiguous:
+          column_name: "temps_id / 100"
+      - expression_is_true:
+          name: tkm_modes_positifs
+          expression: "tkm >= 0"

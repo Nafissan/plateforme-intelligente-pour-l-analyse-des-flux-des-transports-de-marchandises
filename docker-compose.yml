@@ -7,6 +7,9 @@ x-pipeline-env: &pipeline-env
   DATA_DIR: /opt/airflow/data
   LOG_DIR: /opt/airflow/logs/pipeline
   DATABASE_URL: postgresql+psycopg2://${DATA_DB_USER:-rail}:${DATA_DB_PASSWORD:?Définissez DATA_DB_PASSWORD dans .env}@postgres:5432/${DATA_DB_NAME:-rail_data}
+  # dbt : programme (environnement séparé dans l'image) et projet (monté depuis ./dbt)
+  DBT_EXECUTABLE: /opt/dbt_venv/bin/dbt
+  DBT_PROJECT_DIR: /opt/airflow/dbt
 
 x-build: &build
   context: .
@@ -127,6 +130,7 @@ services:
     volumes:
       - ./src:/opt/airflow/src
       - ./data:/opt/airflow/data
+      - ./dbt:/opt/airflow/dbt
       - ./logs:/opt/airflow/logs
       - ./tests:/opt/airflow/tests
       - ./pytest.ini:/opt/airflow/pytest.ini:ro

@@ -6,10 +6,12 @@ dans `<mesure>_complete`, et `<mesure>_qualite` dit d'où vient chaque valeur :
     observee              publiée dans la source
     deduite               calculée sans hypothèse (contrainte logique ou arithmétique)
     estimee               calculée avec une hypothèse, validée par backtest
-    agregat_confidentiel  somme des cellules confidentielles d'un type de trafic, calculée exactement
+    agregat_confidentiel  somme des cellules confidentielles d'un groupe, calculée exactement
+    recuperee             secrète dans un fichier, mais publiée dans un autre (fichiers origine/destination)
     non_disponible        "nd" non récupérable
     confidentielle        "secret" : valeur individuelle non récupérable (et non recherchée)
     non_publiee           cellule vide dans la source
+    sans_objet            la mesure n'a pas de sens pour cette ligne (ex. unités intermodales du conventionnel)
 
 Traitements appliqués, dans l'ordre :
 1. Zéros déduits : tonnes "nd" avec tkm = 0 -> 0 tonne (sans distance parcourue, pas de tonnage).
@@ -39,6 +41,65 @@ from rail_pipeline.silver_transform import MEASURES
 MAX_BACKTEST_WAPE = 0.05  # erreur absolue pondérée maximale acceptée pour une estimation
 CONF_CODE = "CONF"
 CONF_LABEL = "Confidentiel (agrégé)"
+QUALITES = ["observee", "recuperee", "deduite", "estimee", "agregat_confidentiel",
+            "non_disponible", "confidentielle", "non_publiee", "sans_objet"]
+ABSENT = ["non_disponible", "confidentielle", "non_publiee", "sans_objet"]  # qualités sans valeur
+
+
+def measures_of(df: pd.DataFrame) -> list[str]:
+    """Mesures d'une table silver : toute colonne <m> accompagnée de <m>_qualite."""
+    return [c[: -len("_qualite")] for c in df.columns if c.endswith("_qualite") and c[: -len("_qualite")] in df.columns]
+
+
+def add_residual_rows(df: pd.DataFrame, group_keys: list[str], totals: pd.DataFrame, code_col: str,
+                      fixed: dict | None = None) -> tuple[pd.DataFrame, int, int]:
+    """Ajoute, pour chaque groupe contenant des cellules confidentielles, une ligne « CONF » égale à la
+    somme exacte de ces cellules : total connu du groupe - somme des cellules connues.
+
+    totals : group_keys + <m>_total pour chaque mesure (valeur du total publié ou complété).
+    fixed : valeurs des autres colonnes de la ligne ajoutée (ex. {"zone_dest": "CONF"}).
+    Les valeurs individuelles restent NULL. Une mesure sans cellule secrète dans le groupe reçoit 0.
+    Un groupe dont le total est inconnu, ou dont le reste serait négatif (incohérence), est ignoré.
+    Retourne (table, lignes ajoutées, groupes ignorés).
+    """
+    measures = measures_of(df)
+    secret = (df[[f"{m}_qualite" for m in measures]] == "confidentielle")
+    groups = df.loc[secret.any(axis=1), group_keys].drop_duplicates()
+    if groups.empty:
+        return df, 0, 0
+
+    known = df.groupby(group_keys, dropna=False)[[f"{m}_complete" for m in measures]].sum()
+    has_secret = df.assign(**{f"_s_{m}": secret[f"{m}_qualite"] for m in measures}) \
+                   .groupby(group_keys, dropna=False)[[f"_s_{m}" for m in measures]].any()
+    tot = totals.set_index(group_keys)
+    rows, skipped = [], 0
+    for key in groups.itertuples(index=False, name=None):
+        k = key if len(group_keys) > 1 else key[0]  # clé d'index pandas (simple ou multiple)
+        if k not in tot.index:
+            skipped += 1
+            continue
+        row = dict(zip(group_keys, key), **{code_col: CONF_CODE}, **(fixed or {}))
+        ok = True
+        for m in measures:
+            if not has_secret.loc[k, f"_s_{m}"]:
+                value = 0
+            else:
+                total = tot.loc[k, f"{m}_total"]
+                value = None if pd.isna(total) else int(total) - int(known.loc[k, f"{m}_complete"])
+                if value is None or value < 0:
+                    ok = False
+                    break
+            row.update({m: pd.NA, f"{m}_complete": value, f"{m}_qualite": "agregat_confidentiel"})
+        if ok:
+            rows.append(row)
+        else:
+            skipped += 1
+    if not rows:
+        return df, 0, skipped
+    added = pd.DataFrame(rows).reindex(columns=df.columns)
+    for c in df.columns:  # mêmes types que la table
+        added[c] = added[c].astype(df[c].dtype)
+    return pd.concat([df, added], ignore_index=True), len(rows), skipped
 
 
 @dataclass

@@ -1,16 +1,18 @@
-"""DAG : CSV brut -> bronze -> silver -> gold (PostgreSQL) -> meta, journalisé de bout en bout.
+"""DAG : 6 CSV bruts -> bronze -> silver -> entrepôt PostgreSQL (dbt) -> meta, journalisé de bout en bout.
 
 Tâches :
-  bronze     copie brute + empreinte + date d'ingestion (idempotent) ; indicateurs source et bronze
-  silver     transformation, valeurs manquantes, contrôles ; indicateurs avant/après
-  gold       schéma gold recréé en une transaction (faits, dimensions, vues d'indicateurs)
+  bronze     copie brute de chaque source + empreinte + date d'ingestion (idempotent) ; indicateurs
+  silver     transformation, valeurs manquantes, contrôles de cohérence et de volume ; indicateurs avant/après
+  warehouse  staging (COPY) -> dbt build (seeds, dimensions, faits, marts, tests) dans des schémas
+             __next -> publication atomique de dwh et marts si tous les tests sont passés
   finalize   clôture de l'exécution, tableau avant/après, publication dans le schéma meta
 
 Le run_id Airflow sert d'identifiant d'exécution : les quatre tâches (processus séparés) écrivent
 dans le même manifeste data/runs/<run_id>/ et le même journal logs/pipeline/<run_id>.log.
 En cas d'échec d'une tâche, le rappel on_failure_callback clôt l'exécution en échec et la publie.
 
-Prérequis : le CSV dans data/raw/ (voir RAW_CSV). Déclenchement manuel depuis l'interface.
+Prérequis : les six CSV dans data/raw/ (motifs dans src/rail_pipeline/sources.py) ; dbt installé dans
+/opt/dbt_venv (image Docker). Déclenchement manuel depuis l'interface.
 La logique est dans src/rail_pipeline/ (PYTHONPATH défini dans docker-compose.yml).
 """
 from __future__ import annotations
@@ -19,9 +21,6 @@ import pendulum
 from airflow.decorators import dag, task
 from airflow.operators.python import get_current_context
 
-from rail_pipeline.storage import raw_dir
-
-RAW_CSV = raw_dir() / "Rail-transport-de-marchandises-par-annee_2025-01.csv"
 CONN_ID = "rail_db"
 
 
@@ -55,26 +54,26 @@ def _on_failure(context) -> None:
     start_date=pendulum.datetime(2025, 1, 1, tz="UTC"),
     catchup=False,
     default_args={"on_failure_callback": _on_failure},
-    tags=["rail", "bronze", "silver", "gold"],
+    tags=["rail", "bronze", "silver", "dbt"],
 )
 def rail_freight_ingest():
     @task
-    def bronze() -> str:
+    def bronze() -> dict[str, str]:
         from rail_pipeline.pipeline import stage_bronze
 
-        return stage_bronze(_ctx(), RAW_CSV)
+        return stage_bronze(_ctx())
 
     @task
-    def silver(bronze_path: str) -> dict[str, int]:
+    def silver(bronze_paths: dict[str, str]) -> dict[str, int]:
         from rail_pipeline.pipeline import stage_silver
 
-        return stage_silver(_ctx(), bronze_path)
+        return stage_silver(_ctx(), bronze_paths)
 
     @task
-    def gold(expected_rows: dict[str, int]) -> dict[str, int]:
-        from rail_pipeline.pipeline import stage_gold
+    def warehouse(_silver_rows: dict[str, int]) -> dict[str, int]:
+        from rail_pipeline.pipeline import stage_warehouse
 
-        return stage_gold(_ctx(), _engine(), expected_rows)
+        return stage_warehouse(_ctx(), _engine())
 
     @task
     def finalize(_loaded: dict[str, int]) -> None:
@@ -85,7 +84,7 @@ def rail_freight_ingest():
         ctx.finish("succes")
         publish(ctx, _engine())
 
-    finalize(gold(silver(bronze())))
+    finalize(warehouse(silver(bronze())))
 
 
 rail_freight_ingest()

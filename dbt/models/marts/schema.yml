@@ -1,0 +1,98 @@
+version: 2
+
+# Data marts : tables prêtes pour Power BI et l'agent IA (schéma marts).
+#   transport/   : volumes par période, origine / destination, marchandise, région, matrice des flux
+#   performance/ : indicateurs (distance moyenne, charge par train, indices), techniques, parts modales
+# Convention : une mesure ou une part est NULL quand elle ne peut pas être calculée sur des données
+# complètes (valeur secrète, mois manquant...) ; jamais une somme partielle présentée comme un total.
+
+models:
+  - name: agg_periode_mensuelle
+    description: Trafic national par mois, saisonnalité et glissement annuel ; tonnes 1994-2013 estimées (voir tonnes_estimees).
+    tests:
+      - unique_combination: {columns: [temps_id]}
+      - row_count_matches:
+          name: volume_mart_mois
+          compare_model: ref('dim_temps')
+          compare_where: "granularite = 'mois'"
+  - name: agg_periode_trimestrielle
+    description: Trafic national par trimestre complet, dérivé des mois, et glissement annuel.
+    tests:
+      - unique_combination: {columns: [annee, trimestre]}
+  - name: agg_origine_destination
+    description: Trafic par type de flux (origine / destination) et par année, parts et indicateurs.
+    tests:
+      - unique_combination: {columns: [annee, flux_code]}
+      - parts_sum_to_100: {column_name: part_tkm_pct, group_by: [annee]}
+  - name: agg_origine_destination_mensuelle
+    description: Trafic par type de flux et par mois ; tonnes 1994-2013 et trains-km 2014-2018 estimés (voir *_qualite).
+    tests:
+      - unique_combination: {columns: [temps_id, flux_code]}
+  - name: agg_echanges_internationaux
+    description: Importations, exportations, transit, solde (export - import) et part de l'international, par année.
+    tests:
+      - unique_combination: {columns: [annee]}
+  - name: agg_marchandise
+    description: Trafic par division de marchandises NST et par année, parts, rang et distance moyenne.
+    tests:
+      - unique_combination: {columns: [annee, nst_code]}
+      - parts_sum_to_100: {column_name: part_tkm_pct, group_by: [annee]}
+  - name: agg_marchandise_origine_destination
+    description: Trafic par marchandise et par type de flux ; CONF = cellules confidentielles agrégées.
+    tests:
+      - unique_combination: {columns: [annee, flux_code, nst_code]}
+      - parts_sum_to_100: {column_name: part_tkm_dans_flux_pct, group_by: [annee, flux_code]}
+  - name: agg_matieres_dangereuses
+    description: Matières dangereuses par classe RID, volumes et part du trafic total.
+    tests:
+      - unique_combination: {columns: [annee, rid_code]}
+  - name: agg_region
+    description: Tonnes chargées et déchargées par zone (régions françaises, pays), solde et part du total national, 2016-2025.
+    tests:
+      - unique_combination: {columns: [annee, zone_code]}
+      - parts_sum_to_100: {column_name: part_nationale_chargees_pct, group_by: [annee]}
+  - name: agg_flux_od
+    description: Matrice origine-destination entre zones, avec libellés, distance moyenne et part dans le type de trafic.
+    tests:
+      - unique_combination: {columns: [annee, zone_orig_code, zone_dest_code, flux_code]}
+      - row_count_matches:
+          name: volume_mart_flux_od
+          compare_model: ref('fait_flux_od')
+      - parts_sum_to_100: {column_name: part_tonnes_dans_type_pct, group_by: [annee, flux_code]}
+  - name: agg_region_marchandise
+    description: Marchandises chargées ou déchargées par zone, part dans la zone et rang, 2016-2025.
+    tests:
+      - unique_combination: {columns: [annee, sens, zone_code, nst_code]}
+      - parts_sum_to_100: {column_name: part_tonnes_dans_zone_pct, group_by: [annee, sens, zone_code]}
+  - name: agg_region_type_flux
+    description: Trafic de chaque région française par type de flux (interne, entrants, sortants) et ouverture internationale.
+    tests:
+      - unique_combination: {columns: [annee, zone_code]}
+  - name: agg_periode_annuelle
+    description: Trafic national par année et indicateurs de performance (distance moyenne, charge par train, indice, variation).
+    tests:
+      - unique_combination: {columns: [annee]}
+      - row_count_matches:
+          name: volume_mart_annees
+          compare_model: ref('fait_transport')
+          compare_where: "niveau_agregation = 'total_annuel'"
+  - name: agg_technique
+    description: Conventionnel et combiné par année, part du combiné, unités intermodales (UTI) et taux d'UTI vides.
+    tests:
+      - unique_combination: {columns: [annee]}
+      - expression_is_true:
+          name: technique_somme_egale_total
+          expression: "abs(part_combine_tkm_pct + (100.0 * conv_tkm / (conv_tkm + combine_tkm)) - 100) < 0.01"
+  - name: agg_conditionnement
+    description: Trafic par conditionnement (conteneurs, semi-remorques, route roulante...) depuis 2020.
+    tests:
+      - unique_combination: {columns: [annee, conditionnement_code]}
+      - parts_sum_to_100: {column_name: part_tonnes_pct, group_by: [annee]}
+  - name: agg_parts_modales
+    description: Parts modales (ferroviaire, fluvial, routier) des t-km par région d'origine, fichier multimodal, 2011-2024.
+    tests:
+      - unique_combination: {columns: [annee, zone_code]}
+      - parts_sum_to_100:
+          column_name: "coalesce(part_ferroviaire_pct, 0) + coalesce(part_fluvial_pct, 0) + coalesce(part_routier_pct, 0)"
+          group_by: [annee, zone_code]
+          where: "tkm_modes_publies > 0"

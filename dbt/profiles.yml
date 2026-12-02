@@ -1,0 +1,14 @@
+# Connexion lue dans les variables d'environnement (jamais de mot de passe dans le dépôt).
+# Le pipeline les déduit de DATABASE_URL (dbt_runner.dbt_env).
+rail:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DBNAME') }}"
+      schema: public
+      threads: 4

@@ -1,0 +1,53 @@
+# Projet dbt de l'entrepôt : silver (schéma staging, chargé par Python) -> dwh (étoile) -> marts.
+# Lancé par le pipeline (src/rail_pipeline/dbt_runner.py), qui construit dans des schémas suffixés
+# "__next" puis les publie d'un coup. Lancement manuel : voir README du dossier dbt.
+name: rail_entrepot
+version: "1.0.0"
+config-version: 2
+profile: rail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+vars:
+  schema_suffix: ""          # "__next" pendant une exécution du pipeline
+  annee_base_indice: 2019    # base 100 des indices (dernière année avant la baisse de 2020)
+  tolerance: 0.005           # écart relatif toléré dans les tests de sommes (identique au silver)
+
+seeds:
+  rail_entrepot:
+    +schema: dwh
+    +quote_columns: false
+    +column_types:
+      zone_code: text
+      pays_code: text
+      flux_code: text
+      type_flux_code: text
+      groupe_code: text
+      nst_code: text
+      technique_code: text
+      technique_groupe: text
+      conditionnement_code: text
+      mode_code: text
+      annee_debut: smallint
+      annee_fin: smallint
+
+models:
+  rail_entrepot:
+    staging:
+      +materialized: ephemeral
+    +persist_docs: {relation: true, columns: true}   # descriptions -> COMMENT ON dans PostgreSQL
+    dwh:
+      +schema: dwh
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+tests:
+  rail_entrepot:
+    +severity: error

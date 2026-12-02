@@ -1,0 +1,5 @@
+technique_code,technique_libelle,technique_groupe,annee_debut,annee_fin
+COMBINE,Transport combiné,COMBINE,2016,
+CONV,Transport conventionnel,CONV,2016,2018
+CONV_TE,"Transport conventionnel, trains entiers",CONV,2019,
+CONV_WI,"Transport conventionnel, wagons isolés",CONV,2019,

@@ -75,25 +75,33 @@ def additivity_checks(t: dict[str, pd.DataFrame]) -> list[dict]:
 
 
 def quality_counts(t: dict[str, pd.DataFrame]) -> dict:
+    from rail_pipeline.missing_values import measures_of
+
     out = {}
-    for name, df in t.items():
+    for name, df in sorted(t.items()):
         out[name] = {"lignes": int(len(df))}
-        for m in MEASURES:
-            if f"{m}_qualite" in df.columns:
-                out[name][m] = {k: int(v) for k, v in df[f"{m}_qualite"].value_counts().sort_index().items()}
+        for m in measures_of(df):
+            out[name][m] = {k: int(v) for k, v in df[f"{m}_qualite"].value_counts().sort_index().items()}
     return out
 
 
-def build_report(t: dict[str, pd.DataFrame], treatments: list[dict], source_sha256: str) -> dict:
+def build_report(t: dict[str, pd.DataFrame], treatments: list[dict], sources: dict[str, str],
+                 cross: list[dict] | None = None, volume: list[dict] | None = None) -> dict:
+    """sources : {source_id: sha256}. cross : contrôles inter-fichiers ; volume : contrôles de volume.
+
+    Lève QualityError si un contrôle d'additivité ou inter-fichiers est en échec.
+    """
     checks = additivity_checks(t)
     report = {
-        "source_sha256": source_sha256,
+        "sources": dict(sorted(sources.items())),
         "tolerance_additivite": TOLERANCE,
         "controles_additivite": checks,
+        "controles_inter_fichiers": cross or [],
+        "controles_volume": volume or [],
         "traitements_valeurs_manquantes": treatments,
         "qualite_par_table": quality_counts(t),
     }
-    failed = [c for c in checks if c["statut"] == "echec"]
+    failed = [c for c in checks + (cross or []) if c["statut"] == "echec"]
     if failed:
         raise QualityError(f"Contrôles de cohérence en échec : {failed}")
     return report

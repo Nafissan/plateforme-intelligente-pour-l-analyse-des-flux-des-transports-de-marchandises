@@ -43,15 +43,15 @@ def test_le_decoupage_ne_perd_ni_ne_cree_de_valeur(raw):
     source = dq_metrics.profile_raw(raw, "source")
     facts, _ = transform(to_bronze(raw))
     silver = dq_metrics.profile_tables(facts, "silver_transform", completed=False)
-    T = dq_metrics.ALL_TABLES
+    T = dq_metrics.synth_name(["rail_annuel"])  # synthèse de la source, comparable au CSV
 
-    assert value(silver, "nb_lignes", table=T) == value(source, "nb_lignes")
+    assert value(silver, "nb_lignes", table=T) == value(source, "nb_lignes", table=T)
     for m in ("tonnes", "tkm", "trainskm"):
         # manquantes de la source = manquantes du silver + cellules retirées car sans objet à ce niveau
-        assert (value(silver, "nb_manquantes", m, T) + value(silver, "nb_sans_objet", m, T)
-                == value(source, "nb_manquantes", m)), m
+        assert (value(silver, "nb_manquantes", m, T) + value(silver, "nb_retirees_decoupage", m, T)
+                == value(source, "nb_manquantes", m, T)), m
         for metric in ("nb_nd", "nb_secret"):
-            assert value(silver, metric, m, T) == value(source, metric, m), (metric, m)
+            assert value(silver, metric, m, T) == value(source, metric, m, T), (metric, m)
 
 
 def test_completude_apres_traitement(raw):
@@ -76,4 +76,5 @@ def test_tableau_avant_apres_ordonne_par_etape(raw):
                          dq_metrics.profile_tables(facts, "silver_transform", completed=False)])
     table = dq_metrics.compare_stages(metrics)
     assert list(table.columns) == ["source", "silver_transform"]
-    assert table.loc["nb_lignes", "source"] == table.loc["nb_lignes", "silver_transform"] == len(raw)
+    row = table.loc[("rail_annuel", "nb_lignes")]
+    assert row["source"] == row["silver_transform"] == len(raw)

@@ -1,33 +1,28 @@
-"""Construction de la couche silver à partir de la dernière ingestion bronze, journalisée.
+"""Construction de la couche silver à partir des dernières ingestions bronze, journalisée.
 
 Étapes (modules dans src/rail_pipeline/) :
-  1. silver_transform.py : typage, validation, découpage en six tables de faits + trois dimensions
-  2. missing_values.py   : valeurs manquantes (déduction, estimation validée par backtest,
-                           agrégat confidentiel) ; la valeur publiée n'est jamais modifiée
-  3. quality.py          : contrôles d'additivité entre tables, rapport qualité
-Indicateurs qualité mesurés après 1 et après 2 (data/runs/<run_id>/).
+  1. silver_transform.py + missing_values.py : fichier annuel (déduction, estimation validée par
+     backtest, agrégat confidentiel) ;
+  2. silver_regional.py : fichiers par origine, par destination, par type de flux (zéros structurels,
+     croisement origine/destination, agrégats confidentiels) ;
+  3. silver_technique.py, silver_modes.py : conventionnel/combiné, multimodal ;
+  4. quality.py, quality_cross.py : contrôles d'additivité et entre fichiers ;
+  5. volume.py : contrôle de volume (dans l'exécution et par rapport à la dernière exécution réussie).
+La valeur publiée n'est jamais modifiée. Indicateurs qualité avant et après (data/runs/<run_id>/).
 
 Lancement (depuis la racine du projet) :
     docker compose run --rm python python src/scripts/silver_build.py
-    docker compose run --rm python python src/scripts/silver_build.py --bronze data/bronze/rail_freight/source=<empreinte>/data.parquet
 """
 from __future__ import annotations
 
-import argparse
-
-from rail_pipeline import bronze
 from rail_pipeline.pipeline import log_comparison, stage_silver
 from rail_pipeline.run_context import RunContext
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--bronze", default=None, help="partition bronze à traiter (défaut : dernière ingestion)")
-    args = parser.parse_args()
-
     ctx = RunContext()
     try:
-        stage_silver(ctx, args.bronze or str(bronze.latest_partition()))
+        stage_silver(ctx)
         log_comparison(ctx)
         ctx.finish("succes")
     except Exception as err:

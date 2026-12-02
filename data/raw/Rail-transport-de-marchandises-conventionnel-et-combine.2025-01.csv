@@ -1,0 +1,58 @@
+"ANNEE";"ACHEM_CODE";"ACHEM_LIBELLE";"COND_CODE";"COND_LIBELLE";"TONNES";"TKM";"UTI_CH";"UTI_V";"UTI_CH_EVP";"UTI_V_EVP"
+"2016";"COMBINE";"Transport Combiné";"";"";19306003;9657708128;980856;216817;1650639;340450
+"2016";"CONV";"Transport Conventionnel - Train entier + Wagon isolés";"";"";76606548;25056027872;;;;
+"2017";"COMBINE";"Transport Combiné";"";"";19040394;9717563096;998553;212555;1677986;332873
+"2017";"CONV";"Transport Conventionnel - Train entier + Wagon isolés";"";"";78784013;25763418626;;;;
+"2018";"COMBINE";"Transport Combiné";"";"";18746423;10718764399;906093;199896;1527608;312324
+"2018";"CONV";"Transport Conventionnel - Train entier + Wagon isolés";"";"";69108900;23130961131;;;;
+"2019";"COMBINE";"Transport Combiné";"";"";22330842;11777992924;970013;215414;1633111;336187
+"2019";"CONV_TE";"Transport Conventionnel - Train entier";"";"";48979568;14485430870;;;;
+"2019";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";18899138;7972875230;;;;
+"2020";"COMBINE";"Transport Combiné";"";"";21784655;12404571191;870187;216635;1580765;327860
+"2020";"CONV_TE";"Transport Conventionnel - Train entier";"";"";44072379;12453655393;;;;
+"2020";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";16361651;6967255410;;;;
+"2021";"COMBINE";"Transport Combiné";"";"";26944046;14720663015;1025967;263611;1695574;395844
+"2021";"CONV_TE";"Transport Conventionnel - Train entier";"";"";45097732;12444677229;;;;
+"2021";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";21832699;9345493715;;;;
+"2022";"COMBINE";"Transport Combiné";"";"";28103539;15255630252;1070566;280439;1807027;453281
+"2022";"CONV_TE";"Transport Conventionnel - Train entier";"";"";41652691;12370523732;;;;
+"2022";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";18973879;8591802313;;;;
+"2023";"COMBINE";"Transport Combiné";"";"";23212119;12630613198;877197;215739;1490839;334387
+"2023";"CONV_TE";"Transport Conventionnel - Train entier";"";"";36487367;10560677881;;;;
+"2023";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";16135492;6764465756;;;;
+"2024";"COMBINE";"Transport Combiné";"";"";24294284;14666965862;1009558;268134;1698113;439231
+"2024";"CONV_TE";"Transport Conventionnel - Train entier";"";"";37719326;11211082734;;;;
+"2024";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";16810135;7052858397;;;;
+"2025";"COMBINE";"Transport Combiné";"";"";26057900;15782484270;1167782;320538;2346751;483296
+"2025";"CONV_TE";"Transport Conventionnel - Train entier";"";"";39279248;11644048406;;;;
+"2025";"CONV_WI";"Transport Conventionnel - Wagons Isolés";"";"";15093051;6941919263;;;;
+"2020";"";"";"0";"0_Conventionnel";60434030;19420910803;;;;
+"2020";"";"";"1";"1_Conteneurs et caisses mobiles";19100594;11138685237;757967;190504;1376174;289977
+"2020";"";"";"2";"2_Semi-remorques non accompagnés";1814329;1211451533;69914;9646;137097;19385
+"2020";"";"";"3";"3_Véhicules routiers accompagnés";0;0;0;0;0;0
+"2020";"";"";"4";"4_UTI non identifié";869732;54434421;42306;16485;67494;18498
+"2021";"";"";"0";"0_Conventionnel";66930431;21790170944;;;;
+"2021";"";"";"1";"1_Conteneurs et caisses mobiles";23672032;13023583008;884800;246386;1453376;366769
+"2021";"";"";"2";"2_Semi-remorques non accompagnés";1994925;1273839556;104676;13503;178391;22795
+"2021";"";"";"3";"3_Véhicules routiers accompagnés";616;58547;63;0;158;0
+"2021";"";"";"4";"4_UTI non identifié";1276473;423181904;36428;3722;63649;6280
+"2022";"";"";"0";"0_Conventionnel";60626570;20962326045;;;;
+"2022";"";"";"1";"1_Conteneurs et caisses mobiles";24898704;13328786780;929605;260156;1545716;395874
+"2022";"";"";"2";"2_Semi-remorques non accompagnés";2187594;1563393405;105319;16662;197272;51284
+"2022";"";"";"3";"3_Véhicules routiers accompagnés";0;0;0;0;0;0
+"2022";"";"";"4";"4_UTI non identifié";1017241;363450067;35642;3621;64039;6123
+"2023";"";"";"0";"0_Conventionnel";52622859;17325143637;;;;
+"2023";"";"";"1";"1_Conteneurs et caisses mobiles";20911943;11165939383;780295;198911;1308888;303929
+"2023";"";"";"2";"2_Semi-remorques non accompagnés";1608024;1064410721;69972;14489;129173;26716
+"2023";"";"";"3";"3_Véhicules routiers accompagnés";72114;71003372;7435;0;19587;0
+"2023";"";"";"4";"4_UTI non identifié";620038;329259722;19495;2339;33191;3742
+"2024";"";"";"0";"0_Conventionnel";54529461;18263941131;;;;
+"2024";"";"";"1";"1_Conteneurs et caisses mobiles";21859801;12141169657;882768;233044;1438252;362468
+"2024";"";"";"2";"2_Semi-remorques non accompagnés";1764495;1994930563;111653;33571;229594;73731
+"2024";"";"";"3";"3_Véhicules routiers accompagnés";317203;321398974;15125;1513;30247;3026
+"2024";"";"";"4";"4_UTI non identifié";352785;209466668;12;6;20;6
+"2025";"";"";"0";"0_Conventionnel";54372299;18585967669;;;;
+"2025";"";"";"1";"1_Conteneurs et caisses mobiles";23247551;12492243623;997611;269703;2018972;416010
+"2025";"";"";"2";"2_Semi-remorques non accompagnés";2272438;2830158318;165124;50330;317685;66276
+"2025";"";"";"3";"3_Véhicules routiers accompagnés";310682;318283507;5047;505;10094;1010
+"2025";"";"";"4";"4_UTI non identifié";227229;141798822;0;0;0;0

@@ -9,14 +9,20 @@ Chaque test tourne dans des dossiers temporaires (DATA_DIR, LOG_DIR) : il ne tou
 from __future__ import annotations
 
 import hashlib
+import shutil
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from rail_pipeline.bronze import EXPECTED_COLUMNS
+from rail_pipeline.sources import SOURCES
 
-REAL_CSV = Path(__file__).resolve().parents[1] / "data" / "raw" / "Rail-transport-de-marchandises-par-annee_2025-01.csv"
+REAL_RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
+REAL_CSV = REAL_RAW_DIR / "Rail-transport-de-marchandises-par-annee_2025-01.csv"
+REAL_FILES = {sid: sorted(REAL_RAW_DIR.glob(s.motif)) for sid, s in SOURCES.items()}
+needs_sources = pytest.mark.skipif(not all(REAL_FILES.values()),
+                                   reason="les six CSV réels ne sont pas tous dans data/raw/")
 
 TYPES = {"1": "1_National", "2": "2_International Entrant"}
 NSTS = {"01": "01_Produits de l'agriculture - de la chasse", "02": "02_Houille et lignite"}
@@ -94,6 +100,15 @@ def to_bronze(raw: pd.DataFrame) -> pd.DataFrame:
 def write_csv(df: pd.DataFrame, path: Path) -> Path:
     df.to_csv(path, sep=";", index=False)
     return path
+
+
+@pytest.fixture
+def real_sources(isolated_dirs) -> Path:
+    """Copie des six CSV réels dans le dossier data/raw/ isolé du test ; retourne ce dossier."""
+    raw_dir = isolated_dirs / "data" / "raw"
+    for files in REAL_FILES.values():
+        shutil.copy(files[-1], raw_dir / files[-1].name)
+    return raw_dir
 
 
 @pytest.fixture

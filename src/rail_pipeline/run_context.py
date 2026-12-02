@@ -62,11 +62,24 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _code_files() -> list[tuple[str, Path]]:
+    """Fichiers qui définissent les traitements : paquet Python et projet dbt (modèles, macros, seeds, tests)."""
+    from rail_pipeline.dbt_runner import project_dir
+
+    files = [(f"rail_pipeline/{p.relative_to(_PACKAGE_DIR).as_posix()}", p) for p in _PACKAGE_DIR.rglob("*")
+             if p.suffix in {".py", ".sql"} and "__pycache__" not in p.parts]
+    dbt = project_dir()
+    if dbt.is_dir():
+        files += [(f"dbt/{p.relative_to(dbt).as_posix()}", p) for p in dbt.rglob("*")
+                  if p.suffix in {".sql", ".yml", ".csv"} and not {"target", "logs"} & set(p.relative_to(dbt).parts)]
+    return sorted(files)
+
+
 def code_fingerprint() -> str:
-    """Empreinte du code du pipeline : tous les .py et .sql du paquet, dans un ordre fixe."""
+    """Empreinte du code du pipeline (Python et dbt), dans un ordre fixe."""
     h = hashlib.sha256()
-    for path in sorted(p for p in _PACKAGE_DIR.rglob("*") if p.suffix in {".py", ".sql"} and "__pycache__" not in p.parts):
-        h.update(path.relative_to(_PACKAGE_DIR).as_posix().encode())
+    for name, path in _code_files():
+        h.update(name.encode())
         h.update(path.read_bytes().replace(b"\r\n", b"\n"))  # fins de ligne Windows/Linux : même empreinte
     return h.hexdigest()
 
@@ -78,7 +91,26 @@ def environment() -> dict:
             versions[pkg] = metadata.version(pkg)
         except metadata.PackageNotFoundError:
             versions[pkg] = None
-    return {"python": platform.python_version(), "platform": platform.platform(), "packages": versions}
+    return {"python": platform.python_version(), "platform": platform.platform(), "packages": versions,
+            "dbt": _dbt_version()}
+
+
+def _dbt_version() -> dict | None:
+    """Versions de dbt, installé dans son propre environnement : lues avec le Python de cet environnement."""
+    import os
+    import shutil
+    import subprocess
+
+    exe = shutil.which(os.environ.get("DBT_EXECUTABLE", "dbt"))
+    if not exe:
+        return None
+    python = Path(exe).resolve().parent / "python"
+    code = "import importlib.metadata as m, json; print(json.dumps({p: m.version(p) for p in ('dbt-core', 'dbt-postgres')}))"
+    try:
+        out = subprocess.run([str(python), "-c", code], capture_output=True, text=True, timeout=60)
+        return json.loads(out.stdout) if out.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
 
 
 class RunContext:
@@ -106,7 +138,7 @@ class RunContext:
                 "code_sha256": code_fingerprint(),
                 "environment": environment(),
                 "parameters": {"max_backtest_wape": MAX_BACKTEST_WAPE, "tolerance_additivite": TOLERANCE},
-                "source": {},
+                "sources": {},
                 "stages": [],
                 "outputs": {},
             }

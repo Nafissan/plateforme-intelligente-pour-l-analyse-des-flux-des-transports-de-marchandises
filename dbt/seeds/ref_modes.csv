@@ -1,0 +1,4 @@
+mode_code,mode_libelle,categorie
+FER,Ferroviaire,Terrestre
+FLU,Fluvial,Voies navigables
+ROU,Routier,Terrestre

@@ -1,7 +1,7 @@
 """Vérifie qu'une exécution passée se reproduit à l'identique.
 
 Reprend le manifeste d'une exécution réussie (la dernière par défaut), reconstruit la couche silver
-depuis la même partition bronze dans un dossier temporaire, puis compare :
+depuis les mêmes partitions bronze (une par source) dans un dossier temporaire, puis compare :
 - l'empreinte du code et les versions des bibliothèques (différences signalées) ;
 - l'empreinte de chaque fichier silver produit (doivent être identiques).
 
@@ -52,13 +52,16 @@ def main() -> int:
         diffs["python"] = (env_ref["python"], env_now["python"])
     print(f"  versions  : {'identiques' if not diffs else 'DIFFÉRENTES ' + str(diffs)}")
 
-    partition = bronze.partition_path(manifest["source"]["sha256"])
-    if not partition.exists():
-        print(f"Partition bronze introuvable : {partition}")
+    partitions = {sid: bronze.partition_path(s["sha256"], sid) for sid, s in manifest.get("sources", {}).items()}
+    missing = [str(p) for p in partitions.values() if not p.exists()]
+    if not partitions or missing:
+        print(f"Partitions bronze introuvables : {missing or 'aucune source dans le manifeste'}")
         return 1
 
     with tempfile.TemporaryDirectory() as tmp:
-        actual = build_silver(partition, out_dir=Path(tmp))["hashes"]
+        # même profil de volume de référence que l'exécution d'origine : le rapport qualité est identique
+        actual = build_silver(partitions, out_dir=Path(tmp),
+                              previous_volume=manifest.get("previous_volume_profile"))["hashes"]
 
     differing = sorted(name for name in expected.keys() | actual.keys() if expected.get(name) != actual.get(name))
     if differing:

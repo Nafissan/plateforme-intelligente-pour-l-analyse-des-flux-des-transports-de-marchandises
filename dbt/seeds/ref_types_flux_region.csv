@@ -1,0 +1,6 @@
+type_flux_code,type_flux_libelle,description,compte_au_depart,compte_a_l_arrivee,est_international
+11,Interne,Chargé et déchargé dans la même région,true,true,false
+12,National entrant,Chargé dans une autre région française,false,true,false
+13,National sortant,Déchargé dans une autre région française,true,false,false
+20,International entrant,Chargé à l'étranger,false,true,true
+30,International sortant,Déchargé à l'étranger,true,false,true
